@@ -4,8 +4,7 @@
   import Home from "./components/Home.svelte";
   import Agenda from "./components/pages/Agenda.svelte";
 
-  let activePage = $state("Accueil");
-
+  let activePage = $state("home");
   /** @param {string} page */
   function navigateTo(page) {
     activePage = page;
@@ -18,13 +17,12 @@
   <main class="dashboard-content">
     <Header />
 
-    {#if activePage === "Accueil"}
+    {#if activePage === "home"}
       <Home />
-    {:else if activePage === "Agenda"}
+    {:else if activePage === "agenda"}
       <Agenda />
     {:else}
-      <h1>{activePage}</h1>
-      <p>Bienvenue dans ton espace {activePage}.</p>
+      <p>Cette page est en construction.</p>
     {/if}
   </main>
 </div>

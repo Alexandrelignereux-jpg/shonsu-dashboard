@@ -19,7 +19,9 @@
             onclick={clearNotifications}
         >
             <Bell size={20} />
-            <span class="notification-count">{notifications}</span>
+            {#if notifications > 0}
+                <span class="notification-count">{notifications}</span>
+            {/if}
         </button>
 
         <div class="user-profile">
