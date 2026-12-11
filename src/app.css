@@ -1,0 +1,51 @@
+
+:root {
+  /* Couleurs principales */
+  --bg: #071426;
+  --bg-secondary: #0d1e35;
+  --accent: #00d9ff;
+  --accent-blue: #4169ff;
+  --accent-purple: #9b5cff;
+
+  /* Textes */
+  --text: #cbd5e1;
+  --text-primary: #f8fafc;
+
+  /* Interface */
+  --border: rgba(255, 255, 255, 0.08);
+  --glass: rgba(255, 255, 255, 0.05);
+
+  /* Typographie */
+  --font-main: system-ui, sans-serif;
+}
+
+/* Réinitialisation générale */
+* {
+  box-sizing: border-box;
+}
+
+/* Corps de la page */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Conteneur principal */
+#app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 40px;
+}
