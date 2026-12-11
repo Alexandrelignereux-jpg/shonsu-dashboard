@@ -105,7 +105,7 @@
         margin-top: auto;
     }
 
-    nav button {
+    aside button {
         width: 100%;
         display: flex;
         align-items: center;
@@ -122,39 +122,15 @@
         border-left: 3px solid transparent;
     }
 
-    nav button:hover {
+    aside button:hover {
         background: var(--glass);
         color: var(--accent);
     }
 
-    nav button.active {
+    aside button.active {
         background: rgba(0, 217, 255, 0.1);
         color: var(--accent);
         border-left: 3px solid var(--accent);
         box-shadow: 0 0 15px rgba(0, 217, 255, 0.08);
-    }
-
-    .sidebar-footer button {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px;
-        border: 0;
-        border-radius: 8px;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        cursor: pointer;
-    }
-
-    .sidebar-footer button:hover,
-    .sidebar-footer button.active {
-        background: var(--glass);
-        color: var(--accent);
-    }
-
-    .sidebar-footer button.active {
-        border-left: 3px solid var(--accent);
     }
 </style>
