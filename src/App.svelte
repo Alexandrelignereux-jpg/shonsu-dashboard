@@ -3,6 +3,12 @@
   import Header from "./components/Header.svelte";
   import Home from "./components/Home.svelte";
   import Agenda from "./components/pages/Agenda.svelte";
+  import Tasks from "./components/pages/Tasks.svelte";
+  import Training from "./components/pages/Training.svelte";
+  import Budget from "./components/pages/Budget.svelte";
+  import Family from "./components/pages/Family.svelte";
+  import Gaming from "./components/pages/Gaming.svelte";
+  import Settings from "./components/pages/Settings.svelte";
 
   let activePage = $state("home");
   /** @param {string} page */
@@ -21,8 +27,18 @@
       <Home />
     {:else if activePage === "agenda"}
       <Agenda />
-    {:else}
-      <p>Cette page est en construction.</p>
+    {:else if activePage === "tasks"}
+      <Tasks />
+    {:else if activePage === "training"}
+      <Training />
+    {:else if activePage === "budget"}
+      <Budget />
+    {:else if activePage === "family"}
+      <Family />
+    {:else if activePage === "gaming"}
+      <Gaming />
+    {:else if activePage === "settings"}
+      <Settings />
     {/if}
   </main>
 </div>
