@@ -1,10 +1,23 @@
 <script>
     import { Trash2 } from "lucide-svelte";
 
-    let tasks = $state([
-        { id: 1, text: "Nettoyer le dashboard", done: true },
-        { id: 2, text: "Créer la page Tâches", done: false },
-    ]);
+    // 1. Au démarrage, on regarde si des tâches ont déjà été sauvegardées
+    const saved = localStorage.getItem("shonsu-tasks");
+
+    // 2. S'il y en a, on les reprend. Sinon, on part des tâches d'exemple.
+    let tasks = $state(
+        saved
+            ? JSON.parse(saved)
+            : [
+                  { id: 1, text: "Nettoyer le dashboard", done: true },
+                  { id: 2, text: "Créer la page Tâches", done: false },
+              ],
+    );
+
+    // 3. À chaque changement de "tasks", on sauvegarde la liste
+    $effect(() => {
+        localStorage.setItem("shonsu-tasks", JSON.stringify(tasks));
+    });
 
     let newTask = $state("");
 
@@ -35,7 +48,11 @@
     <p class="counter">{remaining} tâche(s) restante(s)</p>
 
     <form class="add-task" onsubmit={addTask}>
-        <input type="text" placeholder="Nouvelle tâche..." bind:value={newTask} />
+        <input
+            type="text"
+            placeholder="Nouvelle tâche..."
+            bind:value={newTask}
+        />
         <button type="submit">Ajouter</button>
     </form>
 
