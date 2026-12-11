@@ -1,27 +1,38 @@
 <script>
-    // La liste des tâches. $state = Svelte met l'affichage à jour quand elle change.
+    import { Trash2 } from "lucide-svelte";
+
     let tasks = $state([
         { id: 1, text: "Nettoyer le dashboard", done: true },
         { id: 2, text: "Créer la page Tâches", done: false },
     ]);
 
-    // Le texte tapé dans le champ, relié à l'input avec bind:value
     let newTask = $state("");
+
+    // $derived = une valeur calculée à partir d'autres.
+    // Elle se recalcule toute seule quand "tasks" change.
+    let remaining = $derived(tasks.filter((task) => !task.done).length);
 
     /** @param {SubmitEvent} event */
     function addTask(event) {
-        event.preventDefault(); // empêche le formulaire de recharger la page
+        event.preventDefault();
 
-        const text = newTask.trim(); // enlève les espaces au début et à la fin
-        if (text === "") return; // on n'ajoute pas une tâche vide
+        const text = newTask.trim();
+        if (text === "") return;
 
         tasks.push({ id: Date.now(), text: text, done: false });
-        newTask = ""; // vide le champ
+        newTask = "";
+    }
+
+    /** @param {number} id */
+    function deleteTask(id) {
+        // filter garde toutes les tâches SAUF celle qui a cet id
+        tasks = tasks.filter((task) => task.id !== id);
     }
 </script>
 
 <section class="page">
     <h1>Mes tâches</h1>
+    <p class="counter">{remaining} tâche(s) restante(s)</p>
 
     <form class="add-task" onsubmit={addTask}>
         <input type="text" placeholder="Nouvelle tâche..." bind:value={newTask} />
@@ -30,7 +41,21 @@
 
     <ul class="task-list">
         {#each tasks as task (task.id)}
-            <li>{task.text}</li>
+            <li class:done={task.done}>
+                <label>
+                    <input type="checkbox" bind:checked={task.done} />
+                    <span>{task.text}</span>
+                </label>
+
+                <button
+                    type="button"
+                    class="delete"
+                    aria-label="Supprimer la tâche"
+                    onclick={() => deleteTask(task.id)}
+                >
+                    <Trash2 size={18} />
+                </button>
+            </li>
         {/each}
     </ul>
 </section>
@@ -42,6 +67,12 @@
 
     h1 {
         color: var(--text-primary);
+        margin-bottom: 5px;
+    }
+
+    .counter {
+        color: var(--accent);
+        margin-top: 0;
     }
 
     .add-task {
@@ -86,9 +117,46 @@
     }
 
     .task-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         padding: 15px;
         background: var(--glass);
         border: 1px solid var(--border);
         border-radius: 10px;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent);
+        cursor: pointer;
+    }
+
+    /* Une tâche faite : texte barré et plus discret */
+    li.done span {
+        text-decoration: line-through;
+        opacity: 0.5;
+    }
+
+    .delete {
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 6px;
+    }
+
+    .delete:hover {
+        color: #ff5c7a;
+        background: rgba(255, 92, 122, 0.1);
     }
 </style>
