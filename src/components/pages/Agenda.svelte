@@ -11,22 +11,20 @@
     <p>{today}</p>
 
     <div class="agenda-card">
-        <div class="agenda-card">
-            <div class="agenda-header">
-                <h2>Mes rendez-vous</h2>
-                <span class="agenda-date">Aujourd'hui</span>
+        <div class="agenda-header">
+            <h2>Mes rendez-vous</h2>
+            <span class="agenda-date">Aujourd'hui</span>
+        </div>
+
+        <div class="event">
+            <div class="event-time">
+                <span>14:30</span>
+                <span>15:30</span>
             </div>
 
-            <div class="event">
-                <div class="event-time">
-                    <span>14:30</span>
-                    <span>15:30</span>
-                </div>
-
-                <div class="event-details">
-                    <h3>Session de formation</h3>
-                    <p>Apprentissage de Svelte 5</p>
-                </div>
+            <div class="event-details">
+                <h3>Session de formation</h3>
+                <p>Apprentissage de Svelte 5</p>
             </div>
         </div>
     </div>
