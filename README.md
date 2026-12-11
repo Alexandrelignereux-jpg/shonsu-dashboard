@@ -1,43 +1,42 @@
-# Svelte + Vite
+# 🚀 Shonsu Dashboard
 
-This template should help get you started developing with Svelte in Vite.
+Tableau de bord personnel pour organiser mon quotidien : agenda, tâches, formation, budget, famille et jeux vidéo, le tout avec une interface inspirée des vaisseaux spatiaux de science-fiction.
 
-## Recommended IDE Setup
+Projet personnel réalisé pendant ma reconversion comme **concepteur développeur d'applications**.
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## 🛠️ Stack technique
 
-## Need an official Svelte framework?
+- **Svelte 5** (runes : `$state`, `$props`)
+- **Vite** pour le développement et le build
+- **Lucide** pour les icônes
+- À venir : **PocketBase** pour la base de données
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+## ✨ Fonctionnalités
 
-## Technical considerations
+- [x] Mise en page : menu latéral, en-tête, contenu
+- [x] Navigation entre les pages
+- [x] Page d'accueil avec widgets
+- [x] Page Agenda (première version)
+- [ ] Page Tâches : ajouter, cocher, supprimer
+- [ ] Sauvegarde des données avec PocketBase
+- [ ] Widget météo connecté à une vraie API
+- [ ] Pages Formation, Budget, Famille, Jeux vidéo
+- [ ] Version en ligne avec des données de démonstration
 
-**Why use this over SvelteKit?**
+## 💻 Installation
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
-
-This template contains as little as possible to get started with Vite + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
-
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `checkJs` in the JS template?**
-
-It is likely that most cases of changing variable types in runtime are likely to be accidental, rather than deliberate. This provides advanced typechecking out of the box. Should you like to take advantage of the dynamically-typed nature of JavaScript, it is trivial to change the configuration.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/sveltejs/svelte-hmr/tree/master/packages/svelte-hmr#preservation-of-local-state).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```js
-// store.js
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```bash
+git clone https://github.com/Alexandrelignereux-jpg/shonsu-dashboard.git
+cd shonsu-dashboard
+npm install
+npm run dev
 ```
+
+Puis ouvrir l'adresse affichée dans le terminal (par défaut http://localhost:5173).
+
+## 📚 Ce que j'apprends avec ce projet
+
+- Découper une interface en composants réutilisables
+- Gérer l'état d'une application avec les runes de Svelte 5
+- Organiser le CSS (variables globales, styles par composant)
+- Travailler avec git : branches, commits clairs, pull requests.

@@ -11,13 +11,13 @@
     } from "lucide-svelte";
     let { activeMenu, onNavigate } = $props();
     const menuItems = [
-        { id: 1, label: "Accueil", icon: House },
-        { id: 2, label: "Agenda", icon: CalendarDays },
-        { id: 3, label: "Tâches", icon: CheckSquare },
-        { id: 4, label: "Formation", icon: GraduationCap },
-        { id: 5, label: "Budget", icon: Wallet },
-        { id: 6, label: "Famille", icon: Users },
-        { id: 7, label: "Jeux vidéo", icon: Gamepad2 },
+        { id: "home", label: "Accueil", icon: House },
+        { id: "agenda", label: "Agenda", icon: CalendarDays },
+        { id: "tasks", label: "Tâches", icon: CheckSquare },
+        { id: "training", label: "Formation", icon: GraduationCap },
+        { id: "budget", label: "Budget", icon: Wallet },
+        { id: "family", label: "Famille", icon: Users },
+        { id: "gaming", label: "Jeux vidéo", icon: Gamepad2 },
     ];
 </script>
 
@@ -34,8 +34,8 @@
                 <li>
                     <button
                         type="button"
-                        class:active={activeMenu === item.label}
-                        onclick={() => onNavigate(item.label)}
+                        class:active={activeMenu === item.id}
+                        onclick={() => onNavigate(item.id)}
                     >
                         <Icon size={20} />
                         <span>{item.label}</span>
@@ -46,15 +46,15 @@
     </nav>
 
     <div class="sidebar-footer">
-    <button
-        type="button"
-        class:active={activeMenu === "Paramètres"}
-        onclick={() => onNavigate("Paramètres")}
-    >
-        <Settings size={20} />
-        <span>Paramètres</span>
-    </button>
-</div>
+        <button
+            type="button"
+            class:active={activeMenu === "settings"}
+            onclick={() => onNavigate("settings")}
+        >
+            <Settings size={20} />
+            <span>Paramètres</span>
+        </button>
+    </div>
 </aside>
 
 <style>
@@ -105,7 +105,7 @@
         margin-top: auto;
     }
 
-    nav button {
+    aside button {
         width: 100%;
         display: flex;
         align-items: center;
@@ -122,39 +122,15 @@
         border-left: 3px solid transparent;
     }
 
-    nav button:hover {
+    aside button:hover {
         background: var(--glass);
         color: var(--accent);
     }
 
-    nav button.active {
+    aside button.active {
         background: rgba(0, 217, 255, 0.1);
         color: var(--accent);
         border-left: 3px solid var(--accent);
         box-shadow: 0 0 15px rgba(0, 217, 255, 0.08);
     }
-
-    .sidebar-footer button {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-}
-
-.sidebar-footer button:hover,
-.sidebar-footer button.active {
-    background: var(--glass);
-    color: var(--accent);
-}
-
-.sidebar-footer button.active {
-    border-left: 3px solid var(--accent);
-}
 </style>
