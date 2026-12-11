@@ -17,7 +17,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Navigation entre les pages
 - [x] Page d'accueil avec widgets
 - [x] Page Agenda (première version)
-- [ ] Page Tâches : ajouter, cocher, supprimer
+- [x] Page Tâches : ajouter, cocher, supprimer, compteur, sauvegarde dans le navigateur (localStorage)
 - [ ] Sauvegarde des données avec PocketBase
 - [ ] Widget météo connecté à une vraie API
 - [ ] Pages Formation, Budget, Famille, Jeux vidéo
