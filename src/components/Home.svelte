@@ -1,6 +1,10 @@
 <script>
   import Widget from "./Widget.svelte";
   import { remainingCount } from "../lib/tasks.svelte.js";
+  import { getWeather } from "../lib/weather.js";
+
+  // On lance la demande une fois, à l'ouverture de l'Accueil
+  const weatherPromise = getWeather();
 </script>
 
 <section class="home-page">
@@ -8,10 +12,36 @@
   <p>Bienvenue dans ton espace personnel.</p>
 
   <div class="widgets-grid">
-    <Widget title="Tâches" value={remainingCount()} description="Tâche(s) restante(s)" />
-    <Widget title="Météo" value="18°C" description="Ensoleillé" />
-    <Widget title="Agenda" value="14h30" description="Rendez-vous aujourd'hui" />
-    <Widget title="Formation" value="Svelte 5" description="Apprentissage en cours" />
+    <Widget
+      title="Tâches"
+      value={remainingCount()}
+      description="Tâche(s) restante(s)"
+    />
+    {#await weatherPromise}
+      <Widget title="Météo · Landaul" value="..." description="Chargement..." />
+    {:then weather}
+      <Widget
+        title="Météo · Landaul"
+        value="{weather.temperature}°C"
+        description={weather.description}
+      />
+    {:catch}
+      <Widget
+        title="Météo · Landaul"
+        value="--"
+        description="Météo indisponible"
+      />
+    {/await}
+    <Widget
+      title="Agenda"
+      value="14h30"
+      description="Rendez-vous aujourd'hui"
+    />
+    <Widget
+      title="Formation"
+      value="Svelte 5"
+      description="Apprentissage en cours"
+    />
   </div>
 </section>
 
