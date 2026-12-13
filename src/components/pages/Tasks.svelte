@@ -1,53 +1,33 @@
 <script>
     import { Trash2 } from "lucide-svelte";
+    import {
+        taskStore,
+        addTask,
+        toggleTask,
+        deleteTask,
+        remainingCount,
+    } from "../../lib/tasks.svelte.js";
 
-    // 1. Au démarrage, on regarde si des tâches ont déjà été sauvegardées
-    const saved = localStorage.getItem("shonsu-tasks");
-
-    // 2. S'il y en a, on les reprend. Sinon, on part des tâches d'exemple.
-    let tasks = $state(
-        saved
-            ? JSON.parse(saved)
-            : [
-                  { id: 1, text: "Nettoyer le dashboard", done: true },
-                  { id: 2, text: "Créer la page Tâches", done: false },
-              ],
-    );
-
-    // 3. À chaque changement de "tasks", on sauvegarde la liste
-    $effect(() => {
-        localStorage.setItem("shonsu-tasks", JSON.stringify(tasks));
-    });
-
+    // Le texte du champ reste ici : il ne concerne que cette page
     let newTask = $state("");
 
-    // $derived = une valeur calculée à partir d'autres.
-    // Elle se recalcule toute seule quand "tasks" change.
-    let remaining = $derived(tasks.filter((task) => !task.done).length);
-
     /** @param {SubmitEvent} event */
-    function addTask(event) {
+    function handleSubmit(event) {
         event.preventDefault();
 
         const text = newTask.trim();
         if (text === "") return;
 
-        tasks.push({ id: Date.now(), text: text, done: false });
+        addTask(text);
         newTask = "";
-    }
-
-    /** @param {number} id */
-    function deleteTask(id) {
-        // filter garde toutes les tâches SAUF celle qui a cet id
-        tasks = tasks.filter((task) => task.id !== id);
     }
 </script>
 
 <section class="page">
     <h1>Mes tâches</h1>
-    <p class="counter">{remaining} tâche(s) restante(s)</p>
+    <p class="counter">{remainingCount()} tâche(s) restante(s)</p>
 
-    <form class="add-task" onsubmit={addTask}>
+    <form class="add-task" onsubmit={handleSubmit}>
         <input
             type="text"
             placeholder="Nouvelle tâche..."
@@ -57,10 +37,10 @@
     </form>
 
     <ul class="task-list">
-        {#each tasks as task (task.id)}
+        {#each taskStore.tasks as task (task.id)}
             <li class:done={task.done}>
                 <label>
-                    <input type="checkbox" bind:checked={task.done} />
+                    <input type="checkbox" checked={task.done} onchange={() => toggleTask(task.id)} />
                     <span>{task.text}</span>
                 </label>
 
