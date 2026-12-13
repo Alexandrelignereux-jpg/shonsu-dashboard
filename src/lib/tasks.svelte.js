@@ -1,10 +1,18 @@
 const STORAGE_KEY = "shonsu-tasks";
+/**
+ * Description d'une tâche
+ * @typedef {Object} Task
+ * @property {number} id
+ * @property {string} text
+ * @property {boolean} done
+ */
 
 // Au démarrage : on reprend les tâches sauvegardées, ou les tâches d'exemple
 const saved = localStorage.getItem(STORAGE_KEY);
 
 // L'état partagé. On met la liste DANS un objet pour que Svelte
 // puisse suivre ses changements depuis n'importe quel composant.
+/** @type {{ tasks: Task[] }} */
 export const taskStore = $state({
     tasks: saved
         ? JSON.parse(saved)
