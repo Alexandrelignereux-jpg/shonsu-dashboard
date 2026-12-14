@@ -13,6 +13,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 
 ## ✨ Fonctionnalités
 
+- [x] Interface « pont de vaisseau » : cadrans animés, radar, bordure d'énergie, fond spatial
 - [x] Mise en page : menu latéral, en-tête, contenu
 - [x] Navigation entre les pages
 - [x] Page d'accueil avec widgets
