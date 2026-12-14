@@ -1,29 +1,34 @@
 :root {
-  /* Couleurs principales */
-  --bg: #071426;
-  --bg-secondary: #0d1e35;
-  --accent: #00d9ff;
-  --accent-blue: #4169ff;
-  --accent-purple: #9b5cff;
-
-  /* Textes */
-  --text: #cbd5e1;
-  --text-primary: #f8fafc;
-
-  /* Interface */
-  --border: rgba(255, 255, 255, 0.08);
+  /* Fond et panneaux */
+  --bg: #060b1a;
+  --bg-secondary: #0d1430;
+  --panel: rgba(20, 24, 52, 0.6);
   --glass: rgba(255, 255, 255, 0.05);
 
-  /* Typographie */
-  --font-main: system-ui, sans-serif;
+  /* Couleurs d'accent */
+  --accent: #00d9ff;
+  --accent-purple: #9b5cff;
+  --accent-green: #5df2a8;
+
+  /* Textes */
+  --text: #c7d0e3;
+  --text-muted: #8b95b8;
+  --text-primary: #f4f6fb;
+
+  /* Bordures */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-purple: rgba(155, 92, 255, 0.25);
+
+  /* Polices */
+  --font-main: "Exo 2", system-ui, sans-serif;
+  --font-title: "Orbitron", sans-serif;
+  --font-mono: "Share Tech Mono", monospace;
 }
 
-/* Réinitialisation générale */
 * {
   box-sizing: border-box;
 }
 
-/* Corps de la page */
 body {
   margin: 0;
   min-width: 320px;
@@ -33,8 +38,16 @@ body {
   color: var(--text);
 }
 
-/* Conteneur principal */
 #app {
   min-height: 100vh;
   width: 100%;
+}
+
+/* Accessibilité : on coupe les animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
 }

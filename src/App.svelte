@@ -9,6 +9,7 @@
   import Family from "./components/pages/Family.svelte";
   import Gaming from "./components/pages/Gaming.svelte";
   import Settings from "./components/pages/Settings.svelte";
+  import SpaceBackground from "./components/SpaceBackground.svelte";
 
   let activePage = $state("home");
   /** @param {string} page */
@@ -18,6 +19,7 @@
 </script>
 
 <div class="dashboard-layout">
+  <SpaceBackground />
   <Sidebar activeMenu={activePage} onNavigate={navigateTo} />
 
   <main class="dashboard-content">
