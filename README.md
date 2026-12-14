@@ -19,7 +19,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Page Agenda (première version)
 - [x] Page Tâches : ajouter, cocher, supprimer, compteur, sauvegarde dans le navigateur (localStorage)
 - [ ] Sauvegarde des données avec PocketBase
-- [ ] Widget météo connecté à une vraie API
+- [x] Widget météo connecté à une vraie API (Open-Meteo)
 - [ ] Pages Formation, Budget, Famille, Jeux vidéo
 - [ ] Version en ligne avec des données de démonstration
 

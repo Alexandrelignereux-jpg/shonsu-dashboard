@@ -1,98 +1,173 @@
 <script>
-    import { Bell, UserRound } from "lucide-svelte";
-    let notifications = $state(3);
-    function clearNotifications() {
-        notifications = 0;
-    }
+  import { Bell } from "lucide-svelte";
+
+  let notifications = $state(3);
+
+  function clearNotifications() {
+    notifications = 0;
+  }
 </script>
 
+<!-- Ligne de statut du vaisseau -->
+<p class="status-strip">
+  <span class="ok">● SYSTÈMES NOMINAUX</span>
+  <span>VAISSEAU SHONSU</span>
+  <span>SECTEUR LANDAUL · 47.75°N 3.08°O</span>
+  <span>CAP 047°</span>
+</p>
+
 <header>
-    <div class="header-title">
-        <h1>Mon espace</h1>
-        <p>Bienvenue sur ton Shonsu Dashboard</p>
-    </div>
+  <div>
+    <h1>Mon espace</h1>
+    <p class="subtitle">Bienvenue sur ton Shonsu Dashboard</p>
+  </div>
 
-    <div class="header-actions">
-        <button
-            class="icon-button"
-            aria-label="Notifications"
-            onclick={clearNotifications}
-        >
-            <Bell size={20} />
-            {#if notifications > 0}
-                <span class="notification-count">{notifications}</span>
-            {/if}
-        </button>
+  <div class="actions">
+    <div class="radar" role="img" aria-label="Radar actif"></div>
 
-        <div class="user-profile">
-            <UserRound size={20} />
-            <span>Shonsu</span>
-        </div>
-        <!-- Notifications et profil viendront ici -->
+    <button
+      type="button"
+      class="bell"
+      aria-label="Notifications ({notifications})"
+      onclick={clearNotifications}
+    >
+      <Bell size={20} />
+      {#if notifications > 0}
+        <span class="badge">{notifications}</span>
+      {/if}
+    </button>
+
+    <div class="profile">
+      <span class="avatar">S</span>
+      Shonsu
     </div>
+  </div>
 </header>
 
 <style>
-    header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px 30px;
-        background: var(--glass);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-    }
+  .status-strip {
+    margin: 0 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+  }
 
-    .header-title h1 {
-        color: var(--text-primary);
-        font-size: 24px;
-        margin: 0 0 5px;
-    }
+  .ok {
+    color: var(--accent-green);
+  }
 
-    .header-title p {
-        color: var(--text);
-        font-size: 14px;
-    }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
 
-    .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-    }
+  h1 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    text-shadow: 0 0 14px rgba(244, 246, 251, 0.6); /* le titre brille */
+  }
 
-    .icon-button {
-        background: transparent;
-        border: 1px solid var(--border);
-        color: var(--accent);
-        padding: 10px;
-        border-radius: 10px;
-        cursor: pointer;
-        position: relative;
-    }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
 
-    .notification-count {
-        position: absolute;
-        top: -6px;
-        right: -6px;
-        background: var(--accent-purple);
-        color: white;
-        font-size: 11px;
-        font-weight: bold;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-    .user-profile {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--text-primary);
-        padding: 10px 15px;
-        background: var(--glass);
-        border-radius: 10px;
-    }
+  /* Le radar : des cercles concentriques + un balayage qui tourne */
+  .radar {
+    position: relative;
+    overflow: hidden;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(93, 242, 168, 0.5);
+    background: repeating-radial-gradient(circle, transparent 0 7px, rgba(93, 242, 168, 0.25) 7px 8px);
+  }
+
+  .radar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(93, 242, 168, 0.55), transparent 25%);
+    animation: spin 2.6s linear infinite;
+  }
+
+  .bell {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(155, 92, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(155, 92, 255, 0.1);
+    color: #d5c2ff;
+    cursor: pointer;
+  }
+
+  .bell:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    border-radius: 999px;
+    background: var(--glass);
+    color: var(--text-primary);
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
 </style>
