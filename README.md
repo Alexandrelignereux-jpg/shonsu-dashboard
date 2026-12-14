@@ -1,5 +1,7 @@
 # 🚀 Shonsu Dashboard
 
+![Aperçu du Shonsu Dashboard](docs/apercu.png)
+
 Tableau de bord personnel pour organiser mon quotidien : agenda, tâches, formation, budget, famille et jeux vidéo, le tout avec une interface inspirée des vaisseaux spatiaux de science-fiction.
 
 Projet personnel réalisé pendant ma reconversion comme **concepteur développeur d'applications**.
