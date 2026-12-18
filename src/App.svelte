@@ -10,9 +10,11 @@
   import Gaming from "./components/pages/Gaming.svelte";
   import Settings from "./components/pages/Settings.svelte";
   import SpaceBackground from "./components/SpaceBackground.svelte";
+  import { initSpotify } from "./lib/spotify.svelte.js";
   import { loadTasks } from "./lib/tasks.svelte.js";
   // Au lancement de l'appli, on récupère les tâches depuis la base
   loadTasks();
+  initSpotify();
   let activePage = $state("home");
   /** @param {string} page */
   function navigateTo(page) {

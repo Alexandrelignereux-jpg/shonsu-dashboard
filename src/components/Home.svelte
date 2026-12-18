@@ -2,6 +2,7 @@
   import Gauge from "./Gauge.svelte";
   import { taskStore, remainingCount } from "../lib/tasks.svelte.js";
   import { getWeather } from "../lib/weather.js";
+  import SpotifyWidget from "./SpotifyWidget.svelte";
 
   // --- Tâches ---
   let total = $derived(taskStore.tasks.length);
@@ -119,6 +120,7 @@ const skills = [
       {/each}
     </ul>
   </section>
+  <SpotifyWidget />
 </div>
 
 <style>
