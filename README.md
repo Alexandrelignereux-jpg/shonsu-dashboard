@@ -11,7 +11,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - **Svelte 5** (runes : `$state`, `$props`)
 - **Vite** pour le développement et le build
 - **Lucide** pour les icônes
-- À venir : **PocketBase** pour la base de données
+- **PocketBase** pour la base de données et l'API
 
 ## ✨ Fonctionnalités
 
@@ -20,7 +20,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Page d'accueil avec widgets
 - [x] Page Agenda (première version)
 - [x] Page Tâches : ajouter, cocher, supprimer, compteur, sauvegarde dans le navigateur (localStorage)
-- [ ] Sauvegarde des données avec PocketBase
+- [x] Tâches enregistrées dans une base de données PocketBase (CRUD complet)
 - [x] Widget météo connecté à une vraie API (Open-Meteo)
 - [ ] Pages Formation, Budget, Famille, Jeux vidéo
 - [ ] Version en ligne avec des données de démonstration
@@ -31,6 +31,20 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 git clone https://github.com/Alexandrelignereux-jpg/shonsu-dashboard.git
 cd shonsu-dashboard
 npm install
+```
+
+**1. Lancer la base de données** : télécharger PocketBase depuis [pocketbase.io](https://pocketbase.io/docs/), placer l'exécutable dans le dossier `pocketbase/`, puis :
+
+```bash
+cd pocketbase
+./pocketbase serve
+```
+
+La structure de la base est créée automatiquement grâce aux fichiers de `pocketbase/pb_migrations`.
+
+**2. Lancer le dashboard**, dans un autre terminal :
+
+```bash
 npm run dev
 ```
 
