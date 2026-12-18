@@ -47,7 +47,11 @@
     <button type="submit">AJOUTER</button>
   </form>
 
-  {#if taskStore.tasks.length === 0}
+  {#if taskStore.loading}
+    <p class="empty">Chargement des missions...</p>
+  {:else if taskStore.error}
+    <p class="empty">{taskStore.error}</p>
+  {:else if taskStore.tasks.length === 0}
     <p class="empty">Aucune mission à bord. Ajoute ta première tâche !</p>
   {:else}
     <ul class="task-list">
@@ -128,7 +132,6 @@
     clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
   }
 
-  /* Le champ s'allume quand on écrit dedans */
   .field:focus-within {
     border-color: var(--accent);
     box-shadow: inset 0 0 16px rgba(0, 217, 255, 0.15);
@@ -186,7 +189,7 @@
     padding: 12px 14px;
     background: rgba(20, 24, 52, 0.7);
     backdrop-filter: blur(10px);
-    box-shadow: inset 3px 0 0 var(--accent); /* barre cyan à gauche */
+    box-shadow: inset 3px 0 0 var(--accent);
     clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
     transition: box-shadow 0.2s, background 0.2s;
   }
@@ -195,7 +198,6 @@
     background: rgba(0, 217, 255, 0.07);
   }
 
-  /* Une tâche terminée : barre verte, texte barré et discret */
   .task-list li.done {
     box-shadow: inset 3px 0 0 var(--accent-green);
   }
@@ -205,7 +207,6 @@
     opacity: 0.5;
   }
 
-  /* Contour visible quand on navigue au clavier */
   .task-list li:has(input:focus-visible) {
     outline: 2px solid var(--accent);
   }
@@ -219,7 +220,7 @@
 
   /* --- La case à cocher en voyant hexagonal --- */
   input[type="checkbox"] {
-    appearance: none; /* on retire le style par défaut du navigateur */
+    appearance: none;
     margin: 0;
     flex: none;
     width: 22px;
@@ -234,7 +235,6 @@
     background: rgba(0, 217, 255, 0.45);
   }
 
-  /* Cochée : le voyant s'allume (centre blanc, bord cyan) */
   input[type="checkbox"]:checked {
     background: radial-gradient(circle, #e0fbff 0 22%, var(--accent) 30%);
   }
