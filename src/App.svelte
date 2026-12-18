@@ -10,7 +10,9 @@
   import Gaming from "./components/pages/Gaming.svelte";
   import Settings from "./components/pages/Settings.svelte";
   import SpaceBackground from "./components/SpaceBackground.svelte";
-
+  import { loadTasks } from "./lib/tasks.svelte.js";
+  // Au lancement de l'appli, on récupère les tâches depuis la base
+  loadTasks();
   let activePage = $state("home");
   /** @param {string} page */
   function navigateTo(page) {

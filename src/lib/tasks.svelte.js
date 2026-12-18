@@ -1,54 +1,61 @@
-const STORAGE_KEY = "shonsu-tasks";
+import { pb } from "./pocketbase.js";
+
 /**
  * Description d'une tâche
  * @typedef {Object} Task
- * @property {number} id
+ * @property {string} id
  * @property {string} text
  * @property {boolean} done
  */
 
-// Au démarrage : on reprend les tâches sauvegardées, ou les tâches d'exemple
-const saved = localStorage.getItem(STORAGE_KEY);
-
-// L'état partagé. On met la liste DANS un objet pour que Svelte
-// puisse suivre ses changements depuis n'importe quel composant.
-/** @type {{ tasks: Task[] }} */
+/** @type {{ tasks: Task[], loading: boolean, error: string }} */
 export const taskStore = $state({
-    tasks: saved
-        ? JSON.parse(saved)
-        : [
-              { id: 1, text: "Nettoyer le dashboard", done: true },
-              { id: 2, text: "Créer la page Tâches", done: false },
-          ],
+    tasks: [],
+    loading: true, // vrai tant que les tâches ne sont pas arrivées
+    error: "", // message à afficher si la base ne répond pas
 });
 
-// Sauvegarde dans le navigateur (utilisée par chaque fonction ci-dessous)
-function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(taskStore.tasks));
-}
+// Récupère toutes les tâches depuis PocketBase
+export async function loadTasks() {
+    try {
+        const records = await pb.collection("tasks").getFullList({ sort: "created" });
 
-/** @param {string} text */
-export function addTask(text) {
-    taskStore.tasks.push({ id: Date.now(), text: text, done: false });
-    save();
-}
-
-/** @param {number} id */
-export function toggleTask(id) {
-    const task = taskStore.tasks.find((task) => task.id === id);
-    if (task) {
-        task.done = !task.done; // inverse : faite ↔ pas faite
-        save();
+        // On ne garde que ce dont on a besoin
+        taskStore.tasks = records.map((record) => ({
+            id: record.id,
+            text: record.text,
+            done: record.done,
+        }));
+    } catch (error) {
+        console.error(error);
+        taskStore.error = "Impossible de contacter la base de données.";
+    } finally {
+        taskStore.loading = false; // dans tous les cas, le chargement est fini
     }
 }
 
-/** @param {number} id */
-export function deleteTask(id) {
-    taskStore.tasks = taskStore.tasks.filter((task) => task.id !== id);
-    save();
+/** @param {string} text */
+export async function addTask(text) {
+    const record = await pb.collection("tasks").create({ text: text, done: false });
+    taskStore.tasks.push({ id: record.id, text: record.text, done: record.done });
 }
 
-// Le nombre de tâches pas encore faites
+/** @param {string} id */
+export async function toggleTask(id) {
+    const task = taskStore.tasks.find((task) => task.id === id);
+    if (!task) return;
+
+    await pb.collection("tasks").update(id, { done: !task.done });
+    task.done = !task.done; // on met à jour l'affichage une fois la base d'accord
+}
+
+/** @param {string} id */
+export async function deleteTask(id) {
+    await pb.collection("tasks").delete(id);
+    taskStore.tasks = taskStore.tasks.filter((task) => task.id !== id);
+}
+
+// Le nombre de tâches pas encore faites (inchangé)
 export function remainingCount() {
     return taskStore.tasks.filter((task) => !task.done).length;
 }

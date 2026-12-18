@@ -27,3 +27,7 @@ dist-ssr
 pb_data
 .env
 .env.*
+
+# Programme PocketBase (chacun le télécharge)
+pocketbase/pocketbase
+pocketbase/*.md
