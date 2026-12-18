@@ -3,9 +3,22 @@ const REDIRECT_URI = "http://127.0.0.1:5173/callback";
 const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
 
 // L'état Spotify, partagé avec les composants
+/**
+ * @typedef {Object} Track
+ * @property {string} title
+ * @property {string} artist
+ * @property {string} image
+ * @property {boolean} isPlaying
+ * @property {number} progress
+ * @property {number} duration
+ */
+
+// L'état Spotify, partagé avec les composants
+/** @type {{ connected: boolean, error: string, track: Track | null }} */
 export const spotify = $state({
     connected: false,
     error: "",
+    track: null, // le morceau en cours (null = rien ne joue)
 });
 
 // ---------- Outils pour PKCE ----------
@@ -123,4 +136,79 @@ export function logout() {
     localStorage.removeItem("spotify-refresh");
     localStorage.removeItem("spotify-expires");
     spotify.connected = false;
+    spotify.track = null;
+}
+
+// ---------- Lecteur ----------
+
+/** Appelle l'API Spotify avec le jeton d'accès
+ * @param {string} path
+ * @param {string} [method] */
+async function spotifyApi(path, method = "GET") {
+    const token = await getAccessToken();
+    if (!token) return null;
+
+    const response = await fetch("https://api.spotify.com/v1" + path, {
+        method: method,
+        headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (response.status === 401) {
+        logout(); // jeton refusé : il faut se reconnecter
+        return null;
+    }
+    return response;
+}
+
+// Récupère le morceau en cours
+export async function fetchNowPlaying() {
+    const response = await spotifyApi("/me/player/currently-playing");
+    if (!response) return;
+
+    // 204 = "pas de contenu" : rien ne joue en ce moment
+    if (response.status === 204) {
+        spotify.track = null;
+        return;
+    }
+    if (!response.ok) return;
+
+    /** @type {{
+     *   is_playing: boolean,
+     *   progress_ms: number,
+     *   item: null | {
+     *     name: string,
+     *     duration_ms: number,
+     *     artists: { name: string }[],
+     *     album: { images: { url: string }[] }
+     *   }
+     * }} */
+    const data = await response.json();
+
+    if (!data.item) {
+        spotify.track = null; // une pub ou un contenu inconnu
+        return;
+    }
+
+    spotify.track = {
+        title: data.item.name,
+        artist: data.item.artists.map((artist) => artist.name).join(", "),
+        image: data.item.album.images[0]?.url ?? "",
+        isPlaying: data.is_playing,
+        progress: data.progress_ms,
+        duration: data.item.duration_ms,
+    };
+}
+
+// Lecture / pause
+export async function togglePlay() {
+    if (!spotify.track) return;
+    const action = spotify.track.isPlaying ? "/me/player/pause" : "/me/player/play";
+    await spotifyApi(action, "PUT");
+    setTimeout(fetchNowPlaying, 400); // on laisse Spotify réagir, puis on rafraîchit
+}
+
+// Morceau suivant
+export async function nextTrack() {
+    await spotifyApi("/me/player/next", "POST");
+    setTimeout(fetchNowPlaying, 600);
 }
