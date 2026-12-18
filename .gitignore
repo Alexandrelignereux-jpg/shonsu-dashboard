@@ -31,3 +31,5 @@ pb_data
 # Programme PocketBase (chacun le télécharge)
 pocketbase/pocketbase
 pocketbase/*.md
+
+!.env.example
