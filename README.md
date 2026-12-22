@@ -25,6 +25,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Widget Spotify « Musique à bord » : connexion OAuth (PKCE), morceau en cours, lecture/pause, morceau suivant
 - [x] Bibliothèque de jeux vidéo (PocketBase) : jaquettes, statuts, ajout de jeux, lancement Steam et Battle.net
 - [x] Connexion sécurisée au dashboard
+- [x] Toutes les pages en style vaisseau. 🚀
 - [ ] Pages Formation, Budget, Famille, Jeux vidéo
 - [ ] Version en ligne avec des données de démonstration
 

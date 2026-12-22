@@ -1,14 +1,15 @@
+<script>
+  import PageHeader from "../PageHeader.svelte";
+  import ComingSoon from "../ComingSoon.svelte";
+</script>
+
 <section class="page">
-    <h1>Mon budget</h1>
-    <p>Bientôt : le suivi de tes dépenses.</p>
+  <PageHeader module="// MODULE 05 · RÉSERVES DE CARBURANT" title="Mon budget" />
+  <ComingSoon
+    features={[
+      "Suivi des dépenses et des revenus du mois",
+      "Catégories de dépenses avec jauges",
+      "Objectifs d'épargne",
+    ]}
+  />
 </section>
-
-<style>
-    .page {
-        margin-top: 30px;
-    }
-
-    h1 {
-        color: var(--text-primary);
-    }
-</style>

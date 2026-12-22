@@ -1,14 +1,15 @@
+<script>
+  import PageHeader from "../PageHeader.svelte";
+  import ComingSoon from "../ComingSoon.svelte";
+</script>
+
 <section class="page">
-    <h1>Ma famille</h1>
-    <p>Bientôt : les rendez-vous et événements de la famille.</p>
+  <PageHeader module="// MODULE 06 · ÉQUIPAGE" title="Ma famille" />
+  <ComingSoon
+    features={[
+      "Rendez-vous des enfants",
+      "Événements et anniversaires de la famille",
+      "Calendrier partagé de l'équipage",
+    ]}
+  />
 </section>
-
-<style>
-    .page {
-        margin-top: 30px;
-    }
-
-    h1 {
-        color: var(--text-primary);
-    }
-</style>
