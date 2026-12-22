@@ -27,8 +27,23 @@
 <aside>
   <div class="logo">
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="17" fill="none" stroke="#9b5cff" stroke-width="2" />
-      <circle cx="20" cy="20" r="10" fill="none" stroke="#00d9ff" stroke-width="2" stroke-dasharray="40 23" />
+      <circle
+        cx="20"
+        cy="20"
+        r="17"
+        fill="none"
+        stroke="#9b5cff"
+        stroke-width="2"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="10"
+        fill="none"
+        stroke="#00d9ff"
+        stroke-width="2"
+        stroke-dasharray="40 23"
+      />
       <circle cx="20" cy="20" r="3" fill="#00d9ff" />
     </svg>
     <div>
@@ -133,5 +148,38 @@
     bottom: 24px;
     width: 1px;
     background: linear-gradient(#9b5cff88, #00d9ff88);
+  }
+
+  /* --- Sur téléphone : barre de navigation en bas --- */
+  @media (max-width: 768px) {
+    aside {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10; /* passe au-dessus du contenu */
+      width: auto;
+      min-height: 0;
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      background: rgba(6, 11, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-right: 0;
+      border-top: 1px solid rgba(155, 92, 255, 0.3);
+    }
+
+    .logo,
+    .nav-title,
+    .rail::before {
+      display: none;
+    }
+
+    .rail {
+      flex-direction: row;
+      justify-content: space-around;
+      gap: 0;
+    }
   }
 </style>
