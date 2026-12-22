@@ -70,4 +70,14 @@
     padding: 30px;
     min-width: 0;
   }
+
+  @media (max-width: 768px) {
+    .dashboard-layout {
+      flex-direction: column;
+    }
+
+    .dashboard-content {
+      padding: 16px 16px 96px; /* 96px en bas : la place de la barre de navigation */
+    }
+  }
 </style>

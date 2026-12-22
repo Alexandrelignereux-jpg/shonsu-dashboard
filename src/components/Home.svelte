@@ -32,24 +32,30 @@
   });
 
   let time = $derived(
-    now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+    now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
   );
   let date = $derived(
-    now.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })
+    now.toLocaleDateString("fr-FR", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    }),
   );
   // Part de la journée écoulée (1440 minutes dans une journée)
-  let dayPercent = $derived(((now.getHours() * 60 + now.getMinutes()) / 1440) * 100);
+  let dayPercent = $derived(
+    ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100,
+  );
 
   // --- Formation : notions pratiquées dans ce projet ---
-const skills = [
-  { name: "$state", type: "rune" },
-  { name: "$derived", type: "rune" },
-  { name: "$effect", type: "rune" },
-  { name: "{#each}", type: "block" },
-  { name: "{#await}", type: "block" },
-  { name: "fetch", type: "web" },
-  { name: "localStorage", type: "web" },
-];
+  const skills = [
+    { name: "$state", type: "rune" },
+    { name: "$derived", type: "rune" },
+    { name: "$effect", type: "rune" },
+    { name: "{#each}", type: "block" },
+    { name: "{#await}", type: "block" },
+    { name: "fetch", type: "web" },
+    { name: "localStorage", type: "web" },
+  ];
 </script>
 
 <section class="energy">
@@ -73,7 +79,14 @@ const skills = [
       />
 
       {#await weatherPromise}
-        <Gauge percent={0} color="#9b5cff" value="..." sub="Chargement" label="MÉTÉO · LANDAUL" ariaLabel="Météo en chargement" />
+        <Gauge
+          percent={0}
+          color="#9b5cff"
+          value="..."
+          sub="Chargement"
+          label="MÉTÉO · LANDAUL"
+          ariaLabel="Météo en chargement"
+        />
       {:then weather}
         <Gauge
           percent={temperatureToPercent(weather.temperature)}
@@ -84,7 +97,14 @@ const skills = [
           ariaLabel="Météo à Landaul : {weather.temperature} degrés, {weather.description}"
         />
       {:catch}
-        <Gauge percent={0} color="#9b5cff" value="--" sub="Indisponible" label="MÉTÉO · LANDAUL" ariaLabel="Météo indisponible" />
+        <Gauge
+          percent={0}
+          color="#9b5cff"
+          value="--"
+          sub="Indisponible"
+          label="MÉTÉO · LANDAUL"
+          ariaLabel="Météo indisponible"
+        />
       {/await}
 
       <Gauge
@@ -129,7 +149,14 @@ const skills = [
     position: relative;
     overflow: hidden;
     padding: 2px;
-    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 28px) 0,
+      100% 28px,
+      100% 100%,
+      28px 100%,
+      0 calc(100% - 28px)
+    );
   }
 
   .energy::before {
@@ -140,7 +167,13 @@ const skills = [
     width: 200%;
     aspect-ratio: 1;
     translate: -50% -50%;
-    background: conic-gradient(from 0deg, transparent 0 62%, #00d9ff 78%, #9b5cff 88%, transparent 100%);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0 62%,
+      #00d9ff 78%,
+      #9b5cff 88%,
+      transparent 100%
+    );
     animation: spin 6s linear infinite;
   }
 
@@ -148,7 +181,14 @@ const skills = [
     position: relative;
     padding: 28px;
     background: rgba(10, 14, 36, 0.92);
-    clip-path: polygon(0 0, calc(100% - 27px) 0, 100% 27px, 100% 100%, 27px 100%, 0 calc(100% - 27px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 27px) 0,
+      100% 27px,
+      100% 100%,
+      27px 100%,
+      0 calc(100% - 27px)
+    );
   }
 
   h2 {
@@ -173,89 +213,131 @@ const skills = [
     border: 0 solid var(--accent);
   }
 
-  .tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
-  .tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
-  .bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
-  .br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
+  .tl {
+    top: 10px;
+    left: 10px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 8px;
+  }
+  .tr {
+    top: 10px;
+    right: 10px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-top-right-radius: 8px;
+  }
+  .bl {
+    bottom: 10px;
+    left: 10px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-bottom-left-radius: 8px;
+  }
+  .br {
+    bottom: 10px;
+    right: 10px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+    border-bottom-right-radius: 8px;
+  }
 
   .panels {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
-}
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 20px;
+  }
 
-.panel {
-  padding: 24px;
-  background: rgba(20, 24, 52, 0.7);
-  backdrop-filter: blur(10px);
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  box-shadow: inset 0 2px 0 rgba(0, 217, 255, 0.55); /* liseré cyan en haut */
-}
+  .panel {
+    padding: 24px;
+    background: rgba(20, 24, 52, 0.7);
+    backdrop-filter: blur(10px);
+    clip-path: polygon(
+      0 0,
+      calc(100% - 20px) 0,
+      100% 20px,
+      100% 100%,
+      20px 100%,
+      0 calc(100% - 20px)
+    );
+    box-shadow: inset 0 2px 0 rgba(0, 217, 255, 0.55); /* liseré cyan en haut */
+  }
 
-.panel-title {
-  margin: 0 0 16px;
-  font-family: var(--font-title);
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: 0;
-  color: var(--text-primary);
-}
+  .panel-title {
+    margin: 0 0 16px;
+    font-family: var(--font-title);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0;
+    color: var(--text-primary);
+  }
 
-.panel-sub {
-  margin: -10px 0 16px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
+  .panel-sub {
+    margin: -10px 0 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
 
-.event {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
+  .event {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
 
-.event p {
-  margin: 0;
-}
+  .event p {
+    margin: 0;
+  }
 
-.event-time {
-  font-family: var(--font-mono);
-  font-size: 15px;
-  color: #c9b0ff;
-}
+  .event-time {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: #c9b0ff;
+  }
 
-.event-name {
-  font-weight: 600;
-  color: var(--text-primary);
-}
+  .event-name {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
 
-.event-desc {
-  margin-top: 2px !important;
-  font-size: 13px;
-}
+  .event-desc {
+    margin-top: 2px !important;
+    font-size: 13px;
+  }
 
-.chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
-.chip {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid;
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
+  .chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
 
-.chip.rune { color: var(--accent); border-color: rgba(0, 217, 255, 0.35); }
-.chip.block { color: #c9b0ff; border-color: rgba(155, 92, 255, 0.45); }
-.chip.web { color: var(--accent-green); border-color: rgba(93, 242, 168, 0.4); }
+  .chip.rune {
+    color: var(--accent);
+    border-color: rgba(0, 217, 255, 0.35);
+  }
+  .chip.block {
+    color: #c9b0ff;
+    border-color: rgba(155, 92, 255, 0.45);
+  }
+  .chip.web {
+    color: var(--accent-green);
+    border-color: rgba(93, 242, 168, 0.4);
+  }
 
   @keyframes spin {
-    to { rotate: 360deg; }
+    to {
+      rotate: 360deg;
+    }
   }
 </style>

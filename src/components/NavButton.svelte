@@ -19,7 +19,7 @@
   {onclick}
 >
   <span class="hex"><Icon size={18} /></span>
-  <span>{label}</span>
+  <span class="label">{label}</span>
 
   {#if active}
     <!-- Jauge d'énergie : seulement sur le bouton actif -->
@@ -52,8 +52,19 @@
     text-align: left;
     cursor: pointer;
     /* Coins coupés en haut à droite et en bas à gauche */
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-    transition: background 0.2s, border-color 0.2s, color 0.2s, padding 0.2s;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      padding 0.2s;
   }
 
   .nav-btn:hover {
@@ -108,7 +119,11 @@
 
   /* Bouton actif */
   .nav-btn.active {
-    background: linear-gradient(90deg, rgba(0, 217, 255, 0.16), rgba(0, 217, 255, 0.03));
+    background: linear-gradient(
+      90deg,
+      rgba(0, 217, 255, 0.16),
+      rgba(0, 217, 255, 0.03)
+    );
     border-color: rgba(0, 217, 255, 0.7);
     color: var(--text-primary);
   }
@@ -131,7 +146,12 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+    background: linear-gradient(
+      100deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.14) 50%,
+      transparent 65%
+    );
     transform: translateX(-100%);
     animation: sweep 3.2s ease-in-out infinite;
   }
@@ -151,19 +171,64 @@
     box-shadow: 0 0 6px var(--accent);
   }
 
-  .bars span:nth-child(1) { height: 5px; }
-  .bars span:nth-child(2) { height: 8px; }
-  .bars span:nth-child(3) { height: 11px; }
+  .bars span:nth-child(1) {
+    height: 5px;
+  }
+  .bars span:nth-child(2) {
+    height: 8px;
+  }
+  .bars span:nth-child(3) {
+    height: 11px;
+  }
   .bars span:nth-child(4) {
     height: 15px;
     animation: pulse 1.4s ease-in-out infinite;
   }
 
   @keyframes sweep {
-    to { transform: translateX(100%); }
+    to {
+      transform: translateX(100%);
+    }
   }
 
   @keyframes pulse {
-    50% { opacity: 0.3; }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  /* --- Sur téléphone : juste l'hexagone --- */
+  @media (max-width: 768px) {
+    .nav-btn,
+    .nav-btn:hover,
+    .nav-btn.active {
+      min-height: 52px;
+      padding: 4px;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      clip-path: none;
+    }
+
+    .nav-btn.active::after,
+    .code,
+    .bars {
+      display: none;
+    }
+
+    .hex {
+      width: 34px;
+      height: 38px;
+    }
+
+    /* Le texte disparaît à l'écran, mais reste lu par les lecteurs d'écran */
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 </style>
