@@ -39,7 +39,11 @@
     </button>
 
     <div class="profile">
-      <span class="avatar">{auth.name ? auth.name.charAt(0) : "P"}</span>
+      {#if auth.avatar}
+        <img class="avatar" src={auth.avatar} alt="" />
+      {:else}
+        <span class="avatar">{auth.name ? auth.name.charAt(0) : "P"}</span>
+      {/if}
       {auth.name || "Pilote"}
     </div>
 
@@ -109,7 +113,11 @@
     height: 44px;
     border-radius: 50%;
     border: 1px solid rgba(93, 242, 168, 0.5);
-    background: repeating-radial-gradient(circle, transparent 0 7px, rgba(93, 242, 168, 0.25) 7px 8px);
+    background: repeating-radial-gradient(
+      circle,
+      transparent 0 7px,
+      rgba(93, 242, 168, 0.25) 7px 8px
+    );
   }
 
   .radar::after {
@@ -117,7 +125,11 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, rgba(93, 242, 168, 0.55), transparent 25%);
+    background: conic-gradient(
+      from 0deg,
+      rgba(93, 242, 168, 0.55),
+      transparent 25%
+    );
     animation: spin 2.6s linear infinite;
   }
 
@@ -177,8 +189,16 @@
     justify-content: center;
     font-weight: 700;
   }
+  
+  img.avatar {
+    object-fit: cover;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  }
 
   @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+      transform: rotate(360deg);
+    }
   }
 </style>
