@@ -24,7 +24,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Widget météo connecté à une vraie API (Open-Meteo)
 - [x] Widget Spotify « Musique à bord » : connexion OAuth (PKCE), morceau en cours, lecture/pause, morceau suivant
 - [x] Bibliothèque de jeux vidéo (PocketBase) : jaquettes, statuts, ajout de jeux, lancement Steam et Battle.net
-- [ ] Connexion sécurisée au dashboard
+- [x] Connexion sécurisée au dashboard
 - [ ] Pages Formation, Budget, Famille, Jeux vidéo
 - [ ] Version en ligne avec des données de démonstration
 

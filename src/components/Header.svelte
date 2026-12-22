@@ -1,5 +1,6 @@
 <script>
-  import { Bell } from "lucide-svelte";
+  import { Bell, LogOut } from "lucide-svelte";
+  import { auth, signOut } from "../lib/auth.svelte.js";
 
   let notifications = $state(3);
 
@@ -27,7 +28,7 @@
 
     <button
       type="button"
-      class="bell"
+      class="round-btn"
       aria-label="Notifications ({notifications})"
       onclick={clearNotifications}
     >
@@ -38,9 +39,18 @@
     </button>
 
     <div class="profile">
-      <span class="avatar">S</span>
-      Shonsu
+      <span class="avatar">{auth.name ? auth.name.charAt(0) : "P"}</span>
+      {auth.name || "Pilote"}
     </div>
+
+    <button
+      type="button"
+      class="round-btn"
+      aria-label="Se déconnecter"
+      onclick={signOut}
+    >
+      <LogOut size={20} />
+    </button>
   </div>
 </header>
 
@@ -76,7 +86,7 @@
     font-size: 26px;
     letter-spacing: 2px;
     color: var(--text-primary);
-    text-shadow: 0 0 14px rgba(244, 246, 251, 0.6); /* le titre brille */
+    text-shadow: 0 0 14px rgba(244, 246, 251, 0.6);
   }
 
   .subtitle {
@@ -111,7 +121,8 @@
     animation: spin 2.6s linear infinite;
   }
 
-  .bell {
+  /* Boutons ronds : notifications et déconnexion */
+  .round-btn {
     position: relative;
     width: 44px;
     height: 44px;
@@ -125,7 +136,7 @@
     cursor: pointer;
   }
 
-  .bell:hover {
+  .round-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
