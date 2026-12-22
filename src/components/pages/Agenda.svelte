@@ -1,4 +1,5 @@
 <script>
+  import PageHeader from "../PageHeader.svelte";
   // Les rendez-vous du jour (en dur pour l'instant, PocketBase plus tard)
   const events = [
     {
@@ -21,7 +22,11 @@
   });
 
   let today = $derived(
-    now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })
+    now.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }),
   );
 
   let nowMinutes = $derived(now.getHours() * 60 + now.getMinutes());
@@ -47,8 +52,10 @@
   /** Statut d'un rendez-vous selon l'heure actuelle
    * @param {{ start: string, end: string }} event */
   function getStatus(event) {
-    if (nowMinutes < toMinutes(event.start)) return { css: "upcoming", label: "À VENIR" };
-    if (nowMinutes < toMinutes(event.end)) return { css: "live", label: "EN COURS" };
+    if (nowMinutes < toMinutes(event.start))
+      return { css: "upcoming", label: "À VENIR" };
+    if (nowMinutes < toMinutes(event.end))
+      return { css: "live", label: "EN COURS" };
     return { css: "past", label: "TERMINÉ" };
   }
 </script>
@@ -64,13 +71,17 @@
       {#each events as event (event.id)}
         <div
           class="block"
-          style="left: {toPercent(toMinutes(event.start))}%; width: {toPercent(toMinutes(event.end)) - toPercent(toMinutes(event.start))}%"
+          style="left: {toPercent(toMinutes(event.start))}%; width: {toPercent(
+            toMinutes(event.end),
+          ) - toPercent(toMinutes(event.start))}%"
         ></div>
       {/each}
       <div class="now" style="left: {toPercent(nowMinutes)}%"></div>
     </div>
     <div class="hours">
-      <span>08h</span><span>11h</span><span>14h</span><span>17h</span><span>20h</span>
+      <span>08h</span><span>11h</span><span>14h</span><span>17h</span><span>
+        20h
+      </span>
     </div>
   </div>
 
@@ -102,23 +113,6 @@
     max-width: 820px;
   }
 
-  .module {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: var(--text-muted);
-  }
-
-  h1 {
-    margin: 6px 0 4px;
-    font-family: var(--font-title);
-    font-size: 28px;
-    letter-spacing: 2px;
-    color: var(--text-primary);
-    text-shadow: 0 0 14px rgba(244, 246, 251, 0.6);
-  }
-
   .date {
     margin: 0 0 24px;
     font-family: var(--font-mono);
@@ -134,7 +128,14 @@
     margin-bottom: 20px;
     background: rgba(20, 24, 52, 0.7);
     backdrop-filter: blur(10px);
-    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 20px) 0,
+      100% 20px,
+      100% 100%,
+      20px 100%,
+      0 calc(100% - 20px)
+    );
     box-shadow: inset 0 2px 0 rgba(155, 92, 255, 0.6);
   }
 
@@ -190,7 +191,14 @@
     background: rgba(20, 24, 52, 0.7);
     backdrop-filter: blur(10px);
     box-shadow: inset 3px 0 0 var(--accent-purple);
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
   }
 
   .time {
@@ -230,11 +238,27 @@
   }
 
   /* Une couleur par statut */
-  .upcoming .status { color: var(--accent); border-color: rgba(0, 217, 255, 0.4); }
-  .live .status { color: var(--accent-green); border-color: rgba(93, 242, 168, 0.5); animation: pulse 1.4s ease-in-out infinite; }
-  .live { box-shadow: inset 3px 0 0 var(--accent-green), 0 0 0 1px rgba(93, 242, 168, 0.3); }
-  .past { opacity: 0.55; }
-  .past .status { color: var(--text-muted); border-color: rgba(139, 149, 184, 0.4); }
+  .upcoming .status {
+    color: var(--accent);
+    border-color: rgba(0, 217, 255, 0.4);
+  }
+  .live .status {
+    color: var(--accent-green);
+    border-color: rgba(93, 242, 168, 0.5);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .live {
+    box-shadow:
+      inset 3px 0 0 var(--accent-green),
+      0 0 0 1px rgba(93, 242, 168, 0.3);
+  }
+  .past {
+    opacity: 0.55;
+  }
+  .past .status {
+    color: var(--text-muted);
+    border-color: rgba(139, 149, 184, 0.4);
+  }
 
   .empty {
     padding: 24px;
@@ -245,6 +269,8 @@
   }
 
   @keyframes pulse {
-    50% { opacity: 0.4; }
+    50% {
+      opacity: 0.4;
+    }
   }
 </style>

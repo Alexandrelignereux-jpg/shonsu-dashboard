@@ -7,6 +7,7 @@
     deleteTask,
     remainingCount,
   } from "../../lib/tasks.svelte.js";
+  import PageHeader from "../PageHeader.svelte";
 
   let newTask = $state("");
 
@@ -85,23 +86,6 @@
     max-width: 820px;
   }
 
-  .module {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: var(--text-muted);
-  }
-
-  h1 {
-    margin: 6px 0 4px;
-    font-family: var(--font-title);
-    font-size: 28px;
-    letter-spacing: 2px;
-    color: var(--text-primary);
-    text-shadow: 0 0 14px rgba(244, 246, 251, 0.6);
-  }
-
   .counter {
     margin: 0;
     font-family: var(--font-mono);
@@ -110,9 +94,15 @@
     color: var(--text-muted);
   }
 
-  .cyan { color: var(--accent); }
-  .green { color: var(--accent-green); }
-  .sep { margin: 0 8px; }
+  .cyan {
+    color: var(--accent);
+  }
+  .green {
+    color: var(--accent-green);
+  }
+  .sep {
+    margin: 0 8px;
+  }
 
   /* --- Formulaire façon terminal --- */
   .add-task {
@@ -129,7 +119,14 @@
     padding: 0 16px;
     background: rgba(10, 14, 36, 0.85);
     border: 1px solid rgba(0, 217, 255, 0.3);
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
   }
 
   .field:focus-within {
@@ -164,7 +161,14 @@
     font-weight: 700;
     letter-spacing: 2px;
     cursor: pointer;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
     transition: background 0.2s;
   }
 
@@ -190,8 +194,17 @@
     background: rgba(20, 24, 52, 0.7);
     backdrop-filter: blur(10px);
     box-shadow: inset 3px 0 0 var(--accent);
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-    transition: box-shadow 0.2s, background 0.2s;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+    transition:
+      box-shadow 0.2s,
+      background 0.2s;
   }
 
   .task-list li:hover {
