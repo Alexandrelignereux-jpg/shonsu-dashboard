@@ -26,6 +26,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Bibliothèque de jeux vidéo (PocketBase) : jaquettes, statuts, ajout de jeux, lancement Steam et Battle.net
 - [x] Connexion sécurisée au dashboard
 - [x] Toutes les pages en style vaisseau. 🚀
+- [x] Paramètre d'accessibilité : réduire les animations
 - [ ] Pages Formation, Budget, Famille, Jeux vidéo
 - [ ] Version en ligne avec des données de démonstration
 

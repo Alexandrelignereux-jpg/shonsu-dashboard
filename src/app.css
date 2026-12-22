@@ -45,9 +45,18 @@ body {
 
 /* Accessibilité : on coupe les animations si l'utilisateur le demande */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
     animation: none !important;
   }
+}
+
+/* Préférence du dashboard : animations coupées */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
 }
