@@ -1,14 +1,15 @@
+<script>
+  import PageHeader from "../PageHeader.svelte";
+  import ComingSoon from "../ComingSoon.svelte";
+</script>
+
 <section class="page">
-    <h1>Paramètres</h1>
-    <p>Bientôt : les réglages du dashboard.</p>
+  <PageHeader module="// SYS · CONFIGURATION DU VAISSEAU" title="Paramètres" />
+  <ComingSoon
+    features={[
+      "Réduire ou couper les animations",
+      "Gestion de la connexion Spotify",
+      "Ville de la météo et préférences d'affichage",
+    ]}
+  />
 </section>
-
-<style>
-    .page {
-        margin-top: 30px;
-    }
-
-    h1 {
-        color: var(--text-primary);
-    }
-</style>

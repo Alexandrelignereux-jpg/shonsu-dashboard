@@ -8,6 +8,7 @@
     PLATFORMS,
     STATUSES,
   } from "../../lib/games.svelte.js";
+  import PageHeader from "../PageHeader.svelte";
 
   loadGames();
 
@@ -72,7 +73,11 @@
 
       <label class="wide">
         Lien de lancement (facultatif)
-        <input type="text" name="launch_url" placeholder="steam://rungameid/..." />
+        <input
+          type="text"
+          name="launch_url"
+          placeholder="steam://rungameid/..."
+        />
       </label>
 
       <label class="wide">
@@ -111,7 +116,8 @@
               class="status-select"
               aria-label="Statut de {game.name}"
               value={game.status}
-              onchange={(event) => updateStatus(game.id, event.currentTarget.value)}
+              onchange={(event) =>
+                updateStatus(game.id, event.currentTarget.value)}
             >
               {#each STATUSES as status (status)}
                 <option value={status}>{status}</option>
@@ -133,23 +139,6 @@
 </section>
 
 <style>
-  .module {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: var(--text-muted);
-  }
-
-  h1 {
-    margin: 6px 0 4px;
-    font-family: var(--font-title);
-    font-size: 28px;
-    letter-spacing: 2px;
-    color: var(--text-primary);
-    text-shadow: 0 0 14px rgba(244, 246, 251, 0.6);
-  }
-
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -167,7 +156,9 @@
     color: var(--text-muted);
   }
 
-  .cyan { color: var(--accent); }
+  .cyan {
+    color: var(--accent);
+  }
 
   .toggle {
     display: flex;
@@ -182,7 +173,14 @@
     font-size: 12px;
     letter-spacing: 2px;
     cursor: pointer;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
   }
 
   .toggle:hover {
@@ -198,7 +196,14 @@
     padding: 22px;
     background: rgba(10, 14, 36, 0.85);
     box-shadow: inset 0 2px 0 var(--accent);
-    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% 100%,
+      18px 100%,
+      0 calc(100% - 18px)
+    );
   }
 
   .add-game label {
@@ -264,14 +269,25 @@
   .card {
     background: rgba(20, 24, 52, 0.7);
     backdrop-filter: blur(10px);
-    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% 100%,
+      18px 100%,
+      0 calc(100% - 18px)
+    );
     box-shadow: inset 0 2px 0 rgba(155, 92, 255, 0.6);
-    transition: transform 0.25s, box-shadow 0.25s;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
   }
 
   .card:hover {
     transform: translateY(-6px);
-    box-shadow: inset 0 2px 0 var(--accent), inset 0 0 30px rgba(0, 217, 255, 0.15);
+    box-shadow:
+      inset 0 2px 0 var(--accent),
+      inset 0 0 30px rgba(0, 217, 255, 0.15);
   }
 
   .cover {
@@ -315,10 +331,22 @@
     border: 1px solid;
   }
 
-  .badge[data-status="En cours"] { color: var(--accent); border-color: var(--accent); }
-  .badge[data-status="Terminé"] { color: var(--accent-green); border-color: var(--accent-green); }
-  .badge[data-status="À faire"] { color: #c9b0ff; border-color: var(--accent-purple); }
-  .badge[data-status="Envie"] { color: #ffb347; border-color: #ffb347; }
+  .badge[data-status="En cours"] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .badge[data-status="Terminé"] {
+    color: var(--accent-green);
+    border-color: var(--accent-green);
+  }
+  .badge[data-status="À faire"] {
+    color: #c9b0ff;
+    border-color: var(--accent-purple);
+  }
+  .badge[data-status="Envie"] {
+    color: #ffb347;
+    border-color: #ffb347;
+  }
 
   .body {
     padding: 14px 16px 18px;
@@ -360,7 +388,14 @@
     font-weight: 700;
     letter-spacing: 2px;
     text-decoration: none;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
     transition: background 0.2s;
   }
 

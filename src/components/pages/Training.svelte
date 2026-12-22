@@ -1,14 +1,15 @@
+<script>
+  import PageHeader from "../PageHeader.svelte";
+  import ComingSoon from "../ComingSoon.svelte";
+</script>
+
 <section class="page">
-    <h1>Ma formation</h1>
-    <p>Bientôt : le planning de ta formation.</p>
+  <PageHeader module="// MODULE 04 · CENTRE DE FORMATION" title="Ma formation" />
+  <ComingSoon
+    features={[
+      "Planning des cours, projets et examens",
+      "Suivi des compétences du titre de concepteur développeur",
+      "Notes et ressources utiles",
+    ]}
+  />
 </section>
-
-<style>
-    .page {
-        margin-top: 30px;
-    }
-
-    h1 {
-        color: var(--text-primary);
-    }
-</style>
