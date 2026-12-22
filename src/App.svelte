@@ -12,8 +12,13 @@
   import SpaceBackground from "./components/SpaceBackground.svelte";
   import { initSpotify } from "./lib/spotify.svelte.js";
   import { loadTasks } from "./lib/tasks.svelte.js";
+  import Login from "./components/Login.svelte";
+  import { auth } from "./lib/auth.svelte.js";
   // Au lancement de l'appli, on récupère les tâches depuis la base
-  loadTasks();
+  // Les tâches se chargent dès qu'on est connecté (au démarrage ou juste après la connexion)
+  $effect(() => {
+    if (auth.isLoggedIn) loadTasks();
+  });
   initSpotify();
   let activePage = $state("home");
   /** @param {string} page */
@@ -22,32 +27,37 @@
   }
 </script>
 
-<div class="dashboard-layout">
+{#if auth.isLoggedIn}
+  <div class="dashboard-layout">
+    <SpaceBackground />
+    <Sidebar activeMenu={activePage} onNavigate={navigateTo} />
+
+    <main class="dashboard-content">
+      <Header />
+
+      {#if activePage === "home"}
+        <Home />
+      {:else if activePage === "agenda"}
+        <Agenda />
+      {:else if activePage === "tasks"}
+        <Tasks />
+      {:else if activePage === "training"}
+        <Training />
+      {:else if activePage === "budget"}
+        <Budget />
+      {:else if activePage === "family"}
+        <Family />
+      {:else if activePage === "gaming"}
+        <Gaming />
+      {:else if activePage === "settings"}
+        <Settings />
+      {/if}
+    </main>
+  </div>
+{:else}
   <SpaceBackground />
-  <Sidebar activeMenu={activePage} onNavigate={navigateTo} />
-
-  <main class="dashboard-content">
-    <Header />
-
-    {#if activePage === "home"}
-      <Home />
-    {:else if activePage === "agenda"}
-      <Agenda />
-    {:else if activePage === "tasks"}
-      <Tasks />
-    {:else if activePage === "training"}
-      <Training />
-    {:else if activePage === "budget"}
-      <Budget />
-    {:else if activePage === "family"}
-      <Family />
-    {:else if activePage === "gaming"}
-      <Gaming />
-    {:else if activePage === "settings"}
-      <Settings />
-    {/if}
-  </main>
-</div>
+  <Login />
+{/if}
 
 <style>
   .dashboard-layout {
