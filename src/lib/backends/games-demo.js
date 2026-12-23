@@ -1,13 +1,13 @@
 /** @typedef {import("../games.svelte.js").Game} Game */
 
-const KEY = "shonsu-demo-games";
+const KEY = "shonsu-demo-games-v2";
 
 /** @type {Game[]} */
 const DEFAULT_GAMES = [
-    { id: "1", name: "Nebula Tactics", platform: "Steam", launchUrl: "", cover: "", status: "En cours" },
-    { id: "2", name: "Orbital Racer", platform: "Epic", launchUrl: "", cover: "", status: "Terminé" },
-    { id: "3", name: "Star Miner", platform: "Autre", launchUrl: "", cover: "", status: "À faire" },
-    { id: "4", name: "Void Explorer", platform: "Steam", launchUrl: "", cover: "", status: "Envie" },
+    { id: "1", name: "Nebula Tactics", platform: "Steam", launchUrl: "", cover: "/demo/nebula-tactics.svg", status: "En cours" },
+    { id: "2", name: "Orbital Racer", platform: "Epic", launchUrl: "", cover: "/demo/orbital-racer.svg", status: "Terminé" },
+    { id: "3", name: "Star Miner", platform: "Autre", launchUrl: "", cover: "/demo/star-miner.svg", status: "À faire" },
+    { id: "4", name: "Void Explorer", platform: "Steam", launchUrl: "", cover: "/demo/void-explorer.svg", status: "Envie" },
 ];
 
 /** @returns {Game[]} */
