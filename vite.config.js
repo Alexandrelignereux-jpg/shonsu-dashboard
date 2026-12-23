@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [svelte()],
   server: {
-    host: "127.0.0.1", // adresse exigée par Spotify
+    host: true, // écoute sur toutes les adresses : le PC (127.0.0.1) ET le réseau Tailscale
     port: 5173,
     strictPort: true, // si le port est pris, Vite s'arrête au lieu d'en changer
   },
