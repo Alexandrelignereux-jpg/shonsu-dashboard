@@ -1,5 +1,6 @@
 # 🚀 Shonsu Dashboard
 
+🔗 **Démo en ligne : [shonsu-dashboard.netlify.app](https://shonsu-dashboard.netlify.app)**, cliquer sur « Entrer en mode démo » (données fictives, rien n'est enregistré sur un serveur).
 ![Aperçu du Shonsu Dashboard](docs/apercu.png)
 
 Tableau de bord personnel pour organiser mon quotidien : agenda, tâches, formation, budget, famille et jeux vidéo, le tout avec une interface inspirée des vaisseaux spatiaux de science-fiction.
@@ -12,6 +13,8 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - **Vite** pour le développement et le build
 - **Lucide** pour les icônes
 - **PocketBase** pour la base de données et l'API
+- **Netlify** pour l'hébergement, avec déploiement automatique à chaque fusion dans `main`
+- **Mode démo** (`VITE_DEMO_MODE=true`) : les données passent par des adaptateurs interchangeables (PocketBase ou navigateur)
 
 ## ✨ Fonctionnalités
 
