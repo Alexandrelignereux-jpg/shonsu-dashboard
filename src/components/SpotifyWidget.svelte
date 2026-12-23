@@ -40,10 +40,14 @@
         <div class="player">
             <!-- La pochette dans un hublot -->
             <div class="porthole" class:playing={spotify.track.isPlaying}>
-                <img
-                    src={spotify.track.image}
-                    alt="Pochette de {spotify.track.title}"
-                />
+                {#if spotify.track.image}
+                    <img
+                        src={spotify.track.image}
+                        alt="Pochette de {spotify.track.title}"
+                    />
+                {:else}
+                    <div class="disc" aria-hidden="true"></div>
+                {/if}
             </div>
 
             <div class="infos">
@@ -150,20 +154,30 @@
         animation: spin 20s linear infinite;
     }
 
-    .porthole img {
+    .porthole img,
+    .disc {
         width: 100%;
         height: 100%;
         border-radius: 50%;
         object-fit: cover;
-        /* La pochette tourne comme un disque... */
         animation: spin 12s linear infinite;
-        animation-play-state: paused; /* ...mais seulement pendant la lecture */
+        animation-play-state: paused;
     }
 
-    .porthole.playing img {
+    .porthole.playing img,
+    .porthole.playing .disc {
         animation-play-state: running;
     }
 
+    .disc {
+        background: radial-gradient(
+                circle,
+                #1ed760 0 18%,
+                #0a0a0a 19% 22%,
+                transparent 23%
+            ),
+            repeating-radial-gradient(circle, #111 0 2px, #1c1c1c 2px 4px);
+    }
     /* --- Infos du morceau --- */
     .infos {
         flex: 1;

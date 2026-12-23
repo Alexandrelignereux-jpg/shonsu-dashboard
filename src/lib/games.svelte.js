@@ -1,4 +1,8 @@
-import { pb } from "./pocketbase.js";
+import { DEMO_MODE } from "./config.js";
+import * as pocketbaseBackend from "./backends/games-pocketbase.js";
+import * as demoBackend from "./backends/games-demo.js";
+
+const backend = DEMO_MODE ? demoBackend : pocketbaseBackend;
 
 /**
  * Description d'un jeu
@@ -11,7 +15,6 @@ import { pb } from "./pocketbase.js";
  * @property {string} status
  */
 
-// Les listes de choix (les mêmes que dans PocketBase)
 export const PLATFORMS = ["Steam", "Epic", "Battle.net", "Ubisoft", "Autre"];
 export const STATUSES = ["En cours", "Terminé", "À faire", "Envie"];
 
@@ -22,24 +25,9 @@ export const gameStore = $state({
     error: "",
 });
 
-/** Transforme un enregistrement PocketBase en jeu pour notre appli
- * @param {import("pocketbase").RecordModel} record
- * @returns {Game} */
-function toGame(record) {
-    return {
-        id: record.id,
-        name: record.name,
-        platform: record.platform,
-        launchUrl: record.launch_url,
-        cover: record.cover ? pb.files.getURL(record, record.cover) : "",
-        status: record.status,
-    };
-}
-
 export async function loadGames() {
     try {
-        const records = await pb.collection("games").getFullList({ sort: "name" });
-        gameStore.games = records.map(toGame);
+        gameStore.games = await backend.list();
         gameStore.error = "";
     } catch (error) {
         console.error(error);
@@ -49,25 +37,16 @@ export async function loadGames() {
     }
 }
 
-/** Ajoute un jeu à partir des données du formulaire (fichier compris)
- * @param {FormData} formData */
+/** @param {FormData} formData */
 export async function addGame(formData) {
-    // Pas de jaquette choisie ? On retire le champ vide pour ne pas gêner PocketBase
-    const cover = formData.get("cover");
-    if (cover instanceof File && cover.size === 0) {
-        formData.delete("cover");
-    }
-
-    const record = await pb.collection("games").create(formData);
-    gameStore.games.push(toGame(record));
+    const game = await backend.create(formData);
+    gameStore.games.push(game);
 }
 
-/** Change le statut d'un jeu
- * @param {string} id
+/** @param {string} id
  * @param {string} status */
 export async function updateStatus(id, status) {
-    await pb.collection("games").update(id, { status: status });
-
+    await backend.setStatus(id, status);
     const game = gameStore.games.find((game) => game.id === id);
     if (game) game.status = status;
 }

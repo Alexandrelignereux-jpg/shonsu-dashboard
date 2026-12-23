@@ -1,6 +1,6 @@
 <script>
-  import { signIn } from "../lib/auth.svelte.js";
-
+  import { signIn, enterDemo } from "../lib/auth.svelte.js";
+  import { DEMO_MODE } from "../lib/config.js";
   let email = $state("");
   let password = $state("");
   let error = $state("");
@@ -27,34 +27,75 @@
 <main class="airlock">
   <section class="energy">
     <div class="energy-in">
-      <svg class="logo" width="64" height="64" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="17" fill="none" stroke="#9b5cff" stroke-width="2" />
-        <circle cx="20" cy="20" r="10" fill="none" stroke="#00d9ff" stroke-width="2" stroke-dasharray="40 23" />
+      <svg
+        class="logo"
+        width="64"
+        height="64"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+      >
+        <circle
+          cx="20"
+          cy="20"
+          r="17"
+          fill="none"
+          stroke="#9b5cff"
+          stroke-width="2"
+        />
+        <circle
+          cx="20"
+          cy="20"
+          r="10"
+          fill="none"
+          stroke="#00d9ff"
+          stroke-width="2"
+          stroke-dasharray="40 23"
+        />
         <circle cx="20" cy="20" r="3" fill="#00d9ff" />
       </svg>
 
       <p class="module">// SAS D'ACCÈS · VAISSEAU SHONSU</p>
       <h1>Identification du pilote</h1>
 
-      <form onsubmit={handleSubmit}>
-        <label>
-          E-MAIL
-          <input type="email" autocomplete="username" required bind:value={email} />
-        </label>
-
-        <label>
-          MOT DE PASSE
-          <input type="password" autocomplete="current-password" required bind:value={password} />
-        </label>
-
-        {#if error}
-          <p class="error" role="alert">{error}</p>
-        {/if}
-
-        <button type="submit" disabled={loading}>
-          {loading ? "CONNEXION EN COURS..." : "INITIER LA CONNEXION"}
+      {#if DEMO_MODE}
+        <p class="demo-text">
+          Version de démonstration : les données sont fictives et restent dans
+          ton navigateur.
+        </p>
+        <button type="button" class="demo-btn" onclick={enterDemo}>
+          ENTRER EN MODE DÉMO
         </button>
-      </form>
+      {:else}
+        <form onsubmit={handleSubmit}>
+          <label>
+            E-MAIL
+            <input
+              type="email"
+              autocomplete="username"
+              required
+              bind:value={email}
+            />
+          </label>
+
+          <label>
+            MOT DE PASSE
+            <input
+              type="password"
+              autocomplete="current-password"
+              required
+              bind:value={password}
+            />
+          </label>
+
+          {#if error}
+            <p class="error" role="alert">{error}</p>
+          {/if}
+
+          <button type="submit" disabled={loading}>
+            {loading ? "CONNEXION EN COURS..." : "INITIER LA CONNEXION"}
+          </button>
+        </form>
+      {/if}
     </div>
   </section>
 </main>
@@ -74,7 +115,24 @@
     overflow: hidden;
     width: min(440px, 100%);
     padding: 2px;
-    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 28px) 0,
+      100% 28px,
+      100% 100%,
+      28px 100%,
+      0 calc(100% - 28px)
+    );
+  }
+
+  .demo-text {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .demo-btn {
+    width: 100%;
   }
 
   .energy::before {
@@ -85,7 +143,13 @@
     width: 200%;
     aspect-ratio: 1;
     translate: -50% -50%;
-    background: conic-gradient(from 0deg, transparent 0 62%, #00d9ff 78%, #9b5cff 88%, transparent 100%);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0 62%,
+      #00d9ff 78%,
+      #9b5cff 88%,
+      transparent 100%
+    );
     animation: spin 6s linear infinite;
   }
 
@@ -93,7 +157,14 @@
     position: relative;
     padding: 36px 32px;
     background: rgba(10, 14, 36, 0.95);
-    clip-path: polygon(0 0, calc(100% - 27px) 0, 100% 27px, 100% 100%, 27px 100%, 0 calc(100% - 27px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 27px) 0,
+      100% 27px,
+      100% 100%,
+      27px 100%,
+      0 calc(100% - 27px)
+    );
     text-align: center;
   }
 
@@ -172,7 +243,14 @@
     font-weight: 700;
     letter-spacing: 2px;
     cursor: pointer;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
   }
 
   button:hover {
@@ -185,6 +263,8 @@
   }
 
   @keyframes spin {
-    to { rotate: 360deg; }
+    to {
+      rotate: 360deg;
+    }
   }
 </style>
