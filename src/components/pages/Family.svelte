@@ -27,13 +27,20 @@
     ),
   );
 
-  let nextEvent = $derived(familyEvents[0]);
-  let otherEvents = $derived(familyEvents.slice(1));
+  // En grand : le premier rendez-vous avec une heure précise, sinon le premier tout court.
+  // Comme ça, "Vacances de Noël" ne cache pas le dentiste de demain.
+  let nextEvent = $derived(
+    familyEvents.find((event) => !event.allDay) ?? familyEvents[0],
+  );
+  let otherEvents = $derived(
+    familyEvents.filter((event) => event.id !== nextEvent.id),
+  );
 
   /** Temps restant avant un rendez-vous : "dans 2 h 30", "demain"...
-   * @param {{ date: string, start: string }} event */
+   * @param {{ date: string, start: string, allDay?: boolean }} event */
   function countdown(event) {
     if (event.date === todayKey) {
+      if (event.allDay) return "aujourd'hui";
       const minutes = toMinutes(event.start) - nowMinutes;
       if (minutes <= 0) return "en cours";
       if (minutes < 60) return `dans ${minutes} min`;
@@ -68,7 +75,10 @@
       <p class="countdown">{countdown(nextEvent)}</p>
       <h2>{nextEvent.title}</h2>
       <p class="when">
-        {formatDate(nextEvent.date)} · {nextEvent.start} à {nextEvent.end}
+        {formatDate(nextEvent.date)} ·
+        {nextEvent.allDay
+          ? "toute la journée"
+          : `${nextEvent.start} à ${nextEvent.end}`}
       </p>
       {#if nextEvent.description}
         <p class="description">{nextEvent.description}</p>
@@ -83,7 +93,7 @@
           <li>
             <div class="date">
               <span>{formatDate(event.date)}</span>
-              <span class="hour">{event.start}</span>
+              <span class="hour">{event.allDay ? "journée" : event.start}</span>
             </div>
             <div class="details">
               <h3>{event.title}</h3>

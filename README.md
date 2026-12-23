@@ -36,6 +36,10 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Accès privé depuis le téléphone en HTTPS (Tailscale)
 - [x] Démo en ligne avec des données fictives
 - [ ] Pages Formation et Budget
+- **SHONSU CORE** : petit serveur Node.js (Express), dans `server/`
+- **Agenda Google** : lecture seule, l'adresse secrète reste côté serveur
+
+Pour lancer SHONSU CORE : copier `server/.env.example` en `server/.env`, le remplir, puis `cd server`, `npm install` et `npm run dev`.
 
 
 ## 💻 Installation

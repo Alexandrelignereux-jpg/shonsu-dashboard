@@ -9,5 +9,8 @@ export default defineConfig({
     allowedHosts: [".ts.net"], // autorise les adresses Tailscale
     port: 5173,
     strictPort: true, // si le port est pris, Vite s'arrête au lieu d'en changer
+    proxy: {
+      "/api": "http://127.0.0.1:3001", // tout ce qui commence par /api va à SHONSU CORE
+    },
   },
 });

@@ -3,11 +3,15 @@
   import PageHeader from "../PageHeader.svelte";
   import {
     agendaStore,
+    loadEvents,
     addEvent,
     deleteEvent,
     CATEGORIES,
   } from "../../lib/agenda.svelte.js";
   import { toMinutes, toDateKey, formatDate } from "../../lib/dates.js";
+
+  // À chaque ouverture de la page, on récupère les dernières nouveautés
+  loadEvents();
 
   // --- L'heure actuelle, mise à jour chaque minute ---
   let now = $state(new Date());
@@ -100,22 +104,32 @@
 {#snippet eventRow(event, css, label)}
   <li class="event {css}">
     <div class="time">
-      <span>{event.start}</span>
-      <span class="end">{event.end}</span>
+      {#if event.allDay}
+        <span>Jour</span>
+        <span class="end">entier</span>
+      {:else}
+        <span>{event.start}</span>
+        <span class="end">{event.end}</span>
+      {/if}
     </div>
     <div class="details">
       <h2>{event.title}</h2>
       <p>{event.description || event.category}</p>
     </div>
     <span class="status">{label}</span>
-    <button
-      type="button"
-      class="delete"
-      aria-label="Supprimer le rendez-vous : {event.title}"
-      onclick={() => deleteEvent(event.id)}
-    >
-      <Trash2 size={18} />
-    </button>
+    {#if event.source === "google"}
+      <!-- Les rendez-vous Google se modifient dans Google Agenda -->
+      <span class="google">GOOGLE</span>
+    {:else}
+      <button
+        type="button"
+        class="delete"
+        aria-label="Supprimer le rendez-vous : {event.title}"
+        onclick={() => deleteEvent(event.id)}
+      >
+        <Trash2 size={18} />
+      </button>
+    {/if}
   </li>
 {/snippet}
 
@@ -175,7 +189,7 @@
   <!-- Frise de la journée -->
   <div class="timeline-panel">
     <div class="timeline">
-      {#each todayEvents as event (event.id)}
+      {#each todayEvents.filter((event) => !event.allDay) as event (event.id)}
         {@const left = toPercent(toMinutes(event.start))}
         {@const right = toPercent(toMinutes(event.end))}
         <div class="block" style="left: {left}%; width: {right - left}%"></div>
@@ -188,6 +202,10 @@
       >
     </div>
   </div>
+
+  {#if agendaStore.warning}
+    <p class="warning" role="status">⚠ {agendaStore.warning}</p>
+  {/if}
 
   <!-- Rendez-vous -->
   {#if agendaStore.loading}
@@ -499,6 +517,20 @@
   .delete:hover {
     color: #ff5c7a;
     background: rgba(255, 92, 122, 0.12);
+  }
+
+  .google {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+
+  .warning {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #ffb347;
   }
 
   @media (max-width: 768px) {

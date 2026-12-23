@@ -48,12 +48,16 @@
     ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100,
   );
   // --- Agenda : le prochain rendez-vous pas encore terminé ---
-  let nextEvent = $derived(
-    agendaStore.events.find(
+  let remainingEvents = $derived(
+    agendaStore.events.filter(
       (event) =>
         event.date === toDateKey(now) &&
         toMinutes(event.end) > now.getHours() * 60 + now.getMinutes(),
     ),
+  );
+  // De préférence un rendez-vous avec une heure, sinon un événement sur la journée
+  let nextEvent = $derived(
+    remainingEvents.find((event) => !event.allDay) ?? remainingEvents[0],
   );
   // --- Formation : notions pratiquées dans ce projet ---
   const skills = [
@@ -133,11 +137,12 @@
     <h2 class="panel-title">Agenda du jour</h2>
     {#if nextEvent}
       <div class="event">
-        <span class="event-time">{nextEvent.start}</span>
+        <span class="event-time">{nextEvent.allDay ? "Jour" : nextEvent.start}</span>
         <div>
           <p class="event-name">{nextEvent.title}</p>
           <p class="event-desc">
-            {nextEvent.description} · jusqu'à {nextEvent.end}
+            {nextEvent.description || nextEvent.category}
+            {#if !nextEvent.allDay}· jusqu'à {nextEvent.end}{/if}
           </p>
         </div>
       </div>
