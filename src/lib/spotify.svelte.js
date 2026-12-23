@@ -65,7 +65,9 @@ async function requestToken(body) {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(body),
     });
-    if (!response.ok) throw new Error("Échec de la connexion à Spotify");
+    if (!response.ok) {
+        throw new Error("Échec de la connexion à Spotify", { cause: response.status });
+    }
 
     const data = await response.json();
     localStorage.setItem("spotify-access", data.access_token);
@@ -76,6 +78,10 @@ async function requestToken(body) {
     localStorage.setItem("spotify-expires", String(Date.now() + data.expires_in * 1000));
 }
 
+// Le renouvellement en cours, pour ne jamais en lancer deux à la fois
+/** @type {Promise<void> | null} */
+let refreshing = null;
+
 // Donne un jeton valide, en le renouvelant s'il expire bientôt
 export async function getAccessToken() {
     const token = localStorage.getItem("spotify-access");
@@ -84,15 +90,22 @@ export async function getAccessToken() {
     const expires = Number(localStorage.getItem("spotify-expires"));
     if (Date.now() < expires - 60000) return token; // encore valable plus d'une minute
 
+    refreshing ??= requestToken({
+        client_id: CLIENT_ID,
+        grant_type: "refresh_token",
+        refresh_token: localStorage.getItem("spotify-refresh") ?? "",
+    }).finally(() => {
+        refreshing = null;
+    });
+
     try {
-        await requestToken({
-            client_id: CLIENT_ID,
-            grant_type: "refresh_token",
-            refresh_token: localStorage.getItem("spotify-refresh") ?? "",
-        });
+        await refreshing;
         return localStorage.getItem("spotify-access");
-    } catch {
-        logout(); // le renouvellement a échoué : il faudra se reconnecter
+    } catch (error) {
+        console.error(error);
+        // 400 : Spotify refuse vraiment le jeton, il faut se reconnecter.
+        // Sinon (coupure réseau...), on réessaiera dans quelques secondes.
+        if (error instanceof Error && error.cause === 400) logout();
         return null;
     }
 }
