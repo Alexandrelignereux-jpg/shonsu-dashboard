@@ -8,6 +8,7 @@
     Users,
     Settings,
     Gamepad2,
+    BrainCircuit,
   } from "lucide-svelte";
   import NavButton from "./NavButton.svelte";
 
@@ -68,6 +69,17 @@
       {/each}
     </ul>
   </nav>
+  <button
+    type="button"
+    class="ai-nav-button"
+    class:active={activeMenu === "ai"}
+    aria-current={activeMenu === "ai" ? "page" : undefined}
+    aria-label="SHONSU AI"
+    onclick={() => onNavigate("ai")}
+  >
+    <BrainCircuit size={21} />
+    <span>SHONSU AI</span>
+  </button>
 
   <NavButton
     icon={Settings}
@@ -79,6 +91,55 @@
 </aside>
 
 <style>
+  .ai-nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid rgba(185, 154, 97, 0.35);
+    background: rgba(185, 154, 97, 0.06);
+    color: #d6b77d;
+    font-family: var(--font-title);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+
+  .ai-nav-button:hover,
+  .ai-nav-button.active {
+    background: rgba(185, 154, 97, 0.14);
+    border-color: #b99a61;
+  }
+
+  @media (max-width: 768px) {
+    .ai-nav-button {
+      position: fixed;
+      right: 16px;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      z-index: 20;
+      width: 52px;
+      height: 52px;
+      min-height: 52px;
+      padding: 0;
+      border-radius: 50%;
+      background: #29201f;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .ai-nav-button span {
+      display: none;
+    }
+
+    .ai-nav-button.active {
+      display: none;
+    }
+  }
+
   aside {
     width: 250px;
     min-height: 100vh;

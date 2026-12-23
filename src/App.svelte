@@ -11,6 +11,7 @@
   import Family from "./components/pages/Family.svelte";
   import Gaming from "./components/pages/Gaming.svelte";
   import Settings from "./components/pages/Settings.svelte";
+  import Ai from "./components/pages/Ai.svelte";
   import { auth } from "./lib/auth.svelte.js";
   import { settings } from "./lib/settings.svelte.js";
   import { initSpotify } from "./lib/spotify.svelte.js";
@@ -64,6 +65,8 @@
         <Gaming />
       {:else if activePage === "settings"}
         <Settings />
+      {:else if activePage === "ai"}
+        <Ai />
       {/if}
     </main>
   </div>
