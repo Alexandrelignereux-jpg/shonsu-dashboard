@@ -1,3 +1,15 @@
+import { DEMO_MODE } from "./config.js";
+
+// Morceaux fictifs pour la démo
+/** @type {Track[]} */
+const DEMO_TRACKS = [
+    { title: "Orbite basse", artist: "Les Pilotes Fantômes", image: "", isPlaying: true, progress: 72000, duration: 214000 },
+    { title: "Néons sur Mars", artist: "Station Delta", image: "", isPlaying: true, progress: 40000, duration: 187000 },
+    { title: "Saut hyperespace", artist: "Équipage 47", image: "", isPlaying: true, progress: 95000, duration: 241000 },
+];
+let demoIndex = 0;
+
+
 const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID;
 const REDIRECT_URI = "http://127.0.0.1:5173/callback";
 const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
@@ -105,6 +117,7 @@ export async function login() {
 
 // 2. Au retour de Spotify (/callback), échange le code contre un jeton
 export async function initSpotify() {
+        if (DEMO_MODE) { spotify.connected = true; spotify.track = DEMO_TRACKS[0]; return; }
     try {
         if (window.location.pathname === "/callback") {
             const code = new URLSearchParams(window.location.search).get("code");
@@ -162,6 +175,7 @@ async function spotifyApi(path, method = "GET") {
 
 // Récupère le morceau en cours
 export async function fetchNowPlaying() {
+        if (DEMO_MODE) return; // en démo, on garde le morceau fictif
     const response = await spotifyApi("/me/player/currently-playing");
     if (!response) return;
 
@@ -201,6 +215,7 @@ export async function fetchNowPlaying() {
 
 // Lecture / pause
 export async function togglePlay() {
+        if (DEMO_MODE) { if (spotify.track) spotify.track.isPlaying = !spotify.track.isPlaying; return; }
     if (!spotify.track) return;
     const action = spotify.track.isPlaying ? "/me/player/pause" : "/me/player/play";
     await spotifyApi(action, "PUT");
@@ -209,6 +224,7 @@ export async function togglePlay() {
 
 // Morceau suivant
 export async function nextTrack() {
+        if (DEMO_MODE) { demoIndex = (demoIndex + 1) % DEMO_TRACKS.length; spotify.track = { ...DEMO_TRACKS[demoIndex] }; return; }
     await spotifyApi("/me/player/next", "POST");
     setTimeout(fetchNowPlaying, 600);
 }
