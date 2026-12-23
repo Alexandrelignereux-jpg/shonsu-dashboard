@@ -64,8 +64,8 @@
     { name: "$state", type: "rune" },
     { name: "$derived", type: "rune" },
     { name: "$effect", type: "rune" },
-    { name: "{#each}", type: "block" },
-    { name: "{#await}", type: "block" },
+    { name: "{#each}", type: "syntax" },
+    { name: "{#await}", type: "syntax" },
     { name: "fetch", type: "web" },
     { name: "localStorage", type: "web" },
   ];
@@ -346,7 +346,7 @@
     color: var(--accent);
     border-color: rgba(0, 217, 255, 0.35);
   }
-  .chip.block {
+  .chip.syntax {
     color: #c9b0ff;
     border-color: rgba(155, 92, 255, 0.45);
   }
