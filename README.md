@@ -30,8 +30,12 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Connexion sécurisée au dashboard
 - [x] Toutes les pages en style vaisseau. 🚀
 - [x] Paramètre d'accessibilité : réduire les animations
+- [x] Version mobile, avec barre de navigation en bas de l'écran
+- [x] Application installable (PWA) : icône, plein écran
+- [x] Accès privé depuis le téléphone en HTTPS (Tailscale)
+- [x] Démo en ligne avec des données fictives
 - [ ] Pages Formation, Budget, Famille, Jeux vidéo
-- [ ] Version en ligne avec des données de démonstration
+
 
 ## 💻 Installation
 
