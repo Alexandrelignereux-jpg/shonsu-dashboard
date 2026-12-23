@@ -2,6 +2,8 @@
   import Sidebar from "./components/Sidebar.svelte";
   import Header from "./components/Header.svelte";
   import Home from "./components/Home.svelte";
+  import Login from "./components/Login.svelte";
+  import SpaceBackground from "./components/SpaceBackground.svelte";
   import Agenda from "./components/pages/Agenda.svelte";
   import Tasks from "./components/pages/Tasks.svelte";
   import Training from "./components/pages/Training.svelte";
@@ -9,23 +11,29 @@
   import Family from "./components/pages/Family.svelte";
   import Gaming from "./components/pages/Gaming.svelte";
   import Settings from "./components/pages/Settings.svelte";
-  import SpaceBackground from "./components/SpaceBackground.svelte";
-  import { initSpotify } from "./lib/spotify.svelte.js";
-  import { loadTasks } from "./lib/tasks.svelte.js";
-  import Login from "./components/Login.svelte";
   import { auth } from "./lib/auth.svelte.js";
   import { settings } from "./lib/settings.svelte.js";
-  // Au lancement de l'appli, on récupère les tâches depuis la base
-  // Les tâches se chargent dès qu'on est connecté (au démarrage ou juste après la connexion)
+  import { initSpotify } from "./lib/spotify.svelte.js";
+  import { loadTasks } from "./lib/tasks.svelte.js";
+  import { loadEvents } from "./lib/agenda.svelte.js";
+
+  // Dès qu'on est connecté, on charge les tâches et l'agenda
   $effect(() => {
-    if (auth.isLoggedIn) loadTasks();
+    if (auth.isLoggedIn) {
+      loadTasks();
+      loadEvents();
+    }
   });
+
   // Ajoute ou retire la classe "reduce-motion" sur <body> selon la préférence
   $effect(() => {
     document.body.classList.toggle("reduce-motion", settings.reduceMotion);
   });
+
   initSpotify();
+
   let activePage = $state("home");
+
   /** @param {string} page */
   function navigateTo(page) {
     activePage = page;

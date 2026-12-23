@@ -3,7 +3,8 @@
   import { taskStore, remainingCount } from "../lib/tasks.svelte.js";
   import { getWeather } from "../lib/weather.js";
   import SpotifyWidget from "./SpotifyWidget.svelte";
-  import { events, toMinutes } from "../lib/agenda.js";
+  import { agendaStore } from "../lib/agenda.svelte.js";
+  import { toMinutes, toDateKey } from "../lib/dates.js";
 
   // --- Tâches ---
   let total = $derived(taskStore.tasks.length);
@@ -48,8 +49,10 @@
   );
   // --- Agenda : le prochain rendez-vous pas encore terminé ---
   let nextEvent = $derived(
-    events.find(
-      (event) => toMinutes(event.end) > now.getHours() * 60 + now.getMinutes(),
+    agendaStore.events.find(
+      (event) =>
+        event.date === toDateKey(now) &&
+        toMinutes(event.end) > now.getHours() * 60 + now.getMinutes(),
     ),
   );
   // --- Formation : notions pratiquées dans ce projet ---
