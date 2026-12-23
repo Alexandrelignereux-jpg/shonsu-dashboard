@@ -1,4 +1,9 @@
-import { pb } from "./pocketbase.js";
+import { DEMO_MODE } from "./config.js";
+import * as pocketbaseBackend from "./backends/tasks-pocketbase.js";
+import * as demoBackend from "./backends/tasks-demo.js";
+
+// L'interrupteur : on choisit où sont rangées les tâches
+const backend = DEMO_MODE ? demoBackend : pocketbaseBackend;
 
 /**
  * Description d'une tâche
@@ -11,33 +16,26 @@ import { pb } from "./pocketbase.js";
 /** @type {{ tasks: Task[], loading: boolean, error: string }} */
 export const taskStore = $state({
     tasks: [],
-    loading: true, // vrai tant que les tâches ne sont pas arrivées
-    error: "", // message à afficher si la base ne répond pas
+    loading: true,
+    error: "",
 });
 
-// Récupère toutes les tâches depuis PocketBase
 export async function loadTasks() {
     try {
-        const records = await pb.collection("tasks").getFullList({ sort: "created" });
-
-        // On ne garde que ce dont on a besoin
-        taskStore.tasks = records.map((record) => ({
-            id: record.id,
-            text: record.text,
-            done: record.done,
-        }));
+        taskStore.tasks = await backend.list();
+        taskStore.error = "";
     } catch (error) {
         console.error(error);
         taskStore.error = "Impossible de contacter la base de données.";
     } finally {
-        taskStore.loading = false; // dans tous les cas, le chargement est fini
+        taskStore.loading = false;
     }
 }
 
 /** @param {string} text */
 export async function addTask(text) {
-    const record = await pb.collection("tasks").create({ text: text, done: false });
-    taskStore.tasks.push({ id: record.id, text: record.text, done: record.done });
+    const task = await backend.create(text);
+    taskStore.tasks.push(task);
 }
 
 /** @param {string} id */
@@ -45,17 +43,16 @@ export async function toggleTask(id) {
     const task = taskStore.tasks.find((task) => task.id === id);
     if (!task) return;
 
-    await pb.collection("tasks").update(id, { done: !task.done });
-    task.done = !task.done; // on met à jour l'affichage une fois la base d'accord
+    await backend.setDone(id, !task.done);
+    task.done = !task.done;
 }
 
 /** @param {string} id */
 export async function deleteTask(id) {
-    await pb.collection("tasks").delete(id);
+    await backend.remove(id);
     taskStore.tasks = taskStore.tasks.filter((task) => task.id !== id);
 }
 
-// Le nombre de tâches pas encore faites (inchangé)
 export function remainingCount() {
     return taskStore.tasks.filter((task) => !task.done).length;
 }
