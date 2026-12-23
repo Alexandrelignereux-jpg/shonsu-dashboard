@@ -3,6 +3,7 @@
   import { taskStore, remainingCount } from "../lib/tasks.svelte.js";
   import { getWeather } from "../lib/weather.js";
   import SpotifyWidget from "./SpotifyWidget.svelte";
+  import { events, toMinutes } from "../lib/agenda.js";
 
   // --- Tâches ---
   let total = $derived(taskStore.tasks.length);
@@ -45,7 +46,12 @@
   let dayPercent = $derived(
     ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100,
   );
-
+  // --- Agenda : le prochain rendez-vous pas encore terminé ---
+  let nextEvent = $derived(
+    events.find(
+      (event) => toMinutes(event.end) > now.getHours() * 60 + now.getMinutes(),
+    ),
+  );
   // --- Formation : notions pratiquées dans ce projet ---
   const skills = [
     { name: "$state", type: "rune" },
@@ -122,13 +128,19 @@
 <div class="panels">
   <section class="panel">
     <h2 class="panel-title">Agenda du jour</h2>
-    <div class="event">
-      <span class="event-time">14:30</span>
-      <div>
-        <p class="event-name">Session de formation</p>
-        <p class="event-desc">Apprentissage de Svelte 5 · jusqu'à 15:30</p>
+    {#if nextEvent}
+      <div class="event">
+        <span class="event-time">{nextEvent.start}</span>
+        <div>
+          <p class="event-name">{nextEvent.title}</p>
+          <p class="event-desc">
+            {nextEvent.description} · jusqu'à {nextEvent.end}
+          </p>
+        </div>
       </div>
-    </div>
+    {:else}
+      <p class="event-desc">Plus rien de prévu aujourd'hui.</p>
+    {/if}
   </section>
 
   <section class="panel">

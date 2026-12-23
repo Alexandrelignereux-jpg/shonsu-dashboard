@@ -1,15 +1,8 @@
 <script>
   import PageHeader from "../PageHeader.svelte";
+
   // Les rendez-vous du jour (en dur pour l'instant, PocketBase plus tard)
-  const events = [
-    {
-      id: 1,
-      start: "14:30",
-      end: "15:30",
-      title: "Session de formation",
-      description: "Apprentissage de Svelte 5",
-    },
-  ];
+  import { events, toMinutes } from "../../lib/agenda.js";
 
   // L'heure actuelle, mise à jour chaque minute
   let now = $state(new Date());
@@ -33,10 +26,6 @@
 
   /** Transforme "14:30" en minutes depuis minuit (870)
    * @param {string} time */
-  function toMinutes(time) {
-    const [hours, minutes] = time.split(":").map(Number);
-    return hours * 60 + minutes;
-  }
 
   // La frise va de 8h (480 min) à 20h (1200 min), soit 720 minutes
   const DAY_START = 8 * 60;
