@@ -21,7 +21,8 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Mise en page : menu latéral, en-tête, contenu
 - [x] Navigation entre les pages
 - [x] Page d'accueil avec widgets
-- [x] Page Agenda (première version)
+- [x] Agenda (PocketBase) : ajout et suppression de rendez-vous, frise de la journée, statuts automatiques
+- [x] Page Famille : prochains rendez-vous avec compte à rebours
 - [x] Page Tâches : ajouter, cocher, supprimer, compteur, sauvegarde dans le navigateur (localStorage)
 - [x] Tâches enregistrées dans une base de données PocketBase (CRUD complet)
 - [x] Widget météo connecté à une vraie API (Open-Meteo)
@@ -34,7 +35,7 @@ Projet personnel réalisé pendant ma reconversion comme **concepteur développe
 - [x] Application installable (PWA) : icône, plein écran
 - [x] Accès privé depuis le téléphone en HTTPS (Tailscale)
 - [x] Démo en ligne avec des données fictives
-- [ ] Pages Formation, Budget, Famille, Jeux vidéo
+- [ ] Pages Formation et Budget
 
 
 ## 💻 Installation

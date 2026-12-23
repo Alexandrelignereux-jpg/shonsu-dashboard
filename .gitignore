@@ -33,3 +33,4 @@ pocketbase/pocketbase
 pocketbase/*.md
 
 !.env.example
+*:Zone.Identifier
